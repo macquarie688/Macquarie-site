@@ -67,7 +67,7 @@ var f=D.createElement('link');f.rel='stylesheet';f.href=P.f;D.head.appendChild(f
 var st=D.createElement('style');st.textContent=DATA.base+un(P.c);D.head.appendChild(st);
 root=D.createElement('div');root.id='mc';D.body.insertBefore(root,D.body.firstChild);
 draw();if(me.componentDidMount)me.componentDidMount();videos();
-W.MCREADY=1;H.classList.add('mcok');
+W.MCREADY=1;H.classList.add('mc','mcok');
 if(location.hash){var h=D.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
 if(D.body)go();else D.addEventListener('DOMContentLoaded',go);
 })();
