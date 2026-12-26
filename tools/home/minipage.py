@@ -201,5 +201,6 @@ if __name__=='__main__':
     for l in('ms','ta'):
         for n,k in(('Refined','classic'),('Special','special'),('Contact','contact')): out[f'{l}-{k}']=lpage(LIVE,un,n,l)
     for k,p in out.items():
+        hd=LIVE['base'];p['c']+='\n'+hd[hd.index('#mc header>a:first-child svg{flex'):]  # logo sizes travel with the page, so an older cached mcsite.js still fits
         s=json.dumps(p,ensure_ascii=False,separators=(',',':'));assert '\u00a7' not in s
         open(f'/home/claude/m/mini/{k}.json','w').write(s);print(k,len(s.encode()),len(gzip.compress(s.encode())))
