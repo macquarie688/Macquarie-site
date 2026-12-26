@@ -6,7 +6,7 @@ Files for www.macquariechiropractic.com. Squarespace loads `mcsite.js`, which dr
 
 Do not delete or rename these files, and keep this repository public, or the website falls back to the old Squarespace pages.
 
-The home page takes turns by day (Singapore time): the animated one in `m/en.json` and `m/zh.json`, then the classic one inside `mcsite.js`. Add `?look=animated` or `?look=classic` to see either one. The caricatures of Dr Disney and Dr Ayden swap at random hours; `?mini=disney` or `?mini=ayden` shows one. If the animated page can't load, the classic one shows.
+The home page takes turns every hour, 24/7 (Singapore time): the animated one in `m/en.json` and `m/zh.json`, and the classic one inside `mcsite.js`. The order flips each day. A visitor keeps the version they started with until 30 minutes after their last look at the home page. Add `?look=animated` or `?look=classic` to see either one. The caricatures of Dr Disney and Dr Ayden swap at random hours; `?mini=disney` or `?mini=ayden` shows one. If the animated page can't load, the classic one shows.
 
 ## Four languages
 
