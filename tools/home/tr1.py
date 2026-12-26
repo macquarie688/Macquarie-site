@@ -85,7 +85,7 @@ T={
 'Pressure waves reach the scar tissue':('Gelombang tekanan sampai ke tisu parut','அழுத்த அலைகள் வடுத் திசுவை அடைகின்றன'),
 'Targets stubborn scar tissue':('Menyasarkan tisu parut yang degil','பிடிவாதமான வடுத் திசுவைக் குறிவைக்கிறது'),
 'For heel, knee, elbow and shoulder pain':('Untuk sakit tumit, lutut, siku dan bahu','குதிகால், முழங்கால், முழங்கை, தோள் வலிக்கு'),
-'Meet our team.':('Kenali pasukan kami.','எங்கள் குழுவைச் சந்தியுங்கள்.'),
+'Meet our team':('Kenali pasukan kami','எங்கள் குழுவைச் சந்தியுங்கள்'),
 'Chiropractor and founder':('Kiropraktor dan pengasas','கைரோபிராக்டர், நிறுவனர்'),
 'Trained at Macquarie University and founded Macquarie Chiropractic in 2018. Registered with AHPRA in Australia.':('Dilatih di Macquarie University dan mengasaskan Macquarie Chiropractic pada tahun 2018. Berdaftar dengan AHPRA di Australia.','Macquarie University-இல் பயின்று, 2018-இல் Macquarie Chiropractic நிறுவனத்தைத் தொடங்கினார். ஆஸ்திரேலியாவின் AHPRA-வில் பதிவு பெற்றவர்.'),
 'B.Sc.Chiro, M.Chiro. These are chiropractic qualifications, not medical or dental qualifications.':('B.Sc.Chiro, M.Chiro. Ini ialah kelayakan kiropraktik, bukan kelayakan perubatan atau pergigian.','B.Sc.Chiro, M.Chiro. இவை கைரோபிராக்டிக் தகுதிகள்; மருத்துவ அல்லது பல் மருத்துவத் தகுதிகள் அல்ல.'),
