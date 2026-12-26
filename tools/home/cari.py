@@ -3,7 +3,7 @@ import math
 INK,HOT,RED='#3d0f1c','#ff2347','#a81e3a'
 SHIRT,SHADE,PANT,GOLD='#ffffff','#e6e1ec','#1f1b20','#c98a2b'
 SHOE,SOLE='#2c262a','#8f8288'
-SK=('#fccfa6','#ffe3cd');SD=('#eaa978','#f3c0a0');BSK,BSD='#fccfa7','#eaa979';LN=('#bf7a52','#cb8b6c');LIP=('#d98a78','#e4958a')
+SK=('#ffe2cb','#ffe3cd');SD=('#f3be9d','#f3c0a0');BSK,BSD='#ffe2cc','#f3be9e';LN=('#c98768','#cb8b6c');LIP=('#d98a78','#e4958a')
 def G(t,inner,cls=''): return f'<g transform="{t}">'+(f'<g class="{cls}">{inner}</g>' if cls else inner)+'</g>'
 def P(d,fill='none',s=INK,w=4,x=''): return f'<path d="{d}" fill="{fill}"'+(f' stroke="{s}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"' if s else '')+f'{x}/>'
 # ---- faces. Origin = chin; the head looks a little to the left, as in the photos.
