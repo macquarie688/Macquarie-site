@@ -12,7 +12,7 @@ def line(txt,x0,x1,base,size):
 W=214
 # same layout as the printed brochure: English on one line, Chinese centred underneath
 FAM="font-family=\"'Cormorant Garamond', Georgia, serif\" font-weight=\"600\" font-size=\"18.5\" lengthAdjust=\"spacingAndGlyphs\""
-INNER=(f'<text x="0" y="15" {FAM} textLength="92" fill="#2a2325">MACQUARIE</text><text x="97.5" y="15" {FAM} textLength="116.5" fill="#6e6265">CHIROPRACTIC</text>'
+INNER=(f'<text x="0" y="15" {FAM} textLength="92" fill="#2a2325" style="font-variant-ligatures: none; font-feature-settings: \'liga\' 0, \'clig\' 0, \'calt\' 0">MACQUARIE</text><text x="97.5" y="15" {FAM} textLength="116.5" fill="#6e6265">CHIROPRACTIC</text>'
  f'<path fill="#2a2325" d="{line("迈钶瑞",4,68.5,41.5,20.5)}"/><path fill="#6e6265" d="{line("脊椎矫正诊所",78,210,41.5,20.5)}"/>')
 def logo(svg):
     """any wordmark svg -> English on top, Chinese name underneath"""
