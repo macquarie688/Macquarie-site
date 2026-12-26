@@ -55,8 +55,9 @@ for(var j=o.length-1;j>=n.length;j--){dead(o[j]);par.removeChild(par.childNodes[
 class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){this.state=Object.assign({},this.state,typeof s==='function'?s(this.state):s);if(!this._w){this._w=1;Promise.resolve().then(()=>{this._w=0;draw()})}}forceUpdate(){this.setState({})}}
 var root,cur=[],C,tp,me;
 function prep(){C=(new Function('DCLogic',un(P.s)+';return Component'))(DCLogic);tp=D.createElement('template');tp.innerHTML=un(P.b);me=new C({})}
-function pull(n){var ask=function(u,ms){return Promise.race([fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}),new Promise(function(_,no){setTimeout(no,ms)})])};
-return ask('https://raw.githubusercontent.com/macquarie688/Macquarie-site/main/posts/'+n,2000).catch(function(){return ask(BASE+'posts/'+n,2500)})}
+/* fresh copy from the repository first (new within minutes), then the CDN copy */
+function pull(n,d){d=d||'posts/';var slow=d==='m/'?1000:0,ask=function(u,ms){return Promise.race([fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}),new Promise(function(_,no){setTimeout(no,ms)})])};
+return ask('https://raw.githubusercontent.com/macquarie688/Macquarie-site/main/'+d+n,2000+slow).catch(function(){return ask(BASE+d+n,2500+slow)})}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function fill(j,all){var L=ZH?'zh':'en',x=j[L],cat={n:['New to chiropractic','初次了解'],p:['Pain and conditions','疼痛与病症'],l:['Living well','健康生活']}[j.cat]||['',''],B=ZH?'/zh/blog?a=':'/blog?a=';
 var more=(all||[]).filter(function(p){return p.slug!==DAY}).slice(0,3).map(function(p){return[p[L].title,B+p.slug]});
@@ -86,7 +87,7 @@ draw();if(me.componentDidMount)me.componentDidMount();videos();
 W.MCREADY=1;H.classList.add('mc','mcok');
 if(location.hash){var h=D.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
 function start(){prep();if(D.body)go();else D.addEventListener('DOMContentLoaded',go)}
-if(MINI)Promise.race([fetch(BASE+'m/'+HOME+'.json?d='+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw 0;return r.json()}),new Promise(function(_,no){setTimeout(no,5000)})]).then(function(j){P=j;start()}).catch(function(){if(!W.MCREADY){P=DATA.pages[key];start()}});
+if(MINI)pull(HOME+'.json','m/').then(function(j){P=j;start()}).catch(function(){if(!W.MCREADY){P=DATA.pages[key];start()}});
 else if(!LIST||(!DAY&&q.get('a')&&DATA.zh[q.get('a')]))start();
 else if(DAY)Promise.all([pull(DAY+'.json'),pull('index.json').catch(function(){return[]})]).then(function(r){fill(r[0],r[1]);start()},function(){DAY='';P=DATA.pages[ZH?'Zh-Blog':'Blog'];start()});
 else pull('index.json').then(function(r){W.MCPOSTS=r;start()},start);
