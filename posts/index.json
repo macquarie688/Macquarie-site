@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "slug": "stiff-back-after-long-flight",
+  "date": "2026-12-26",
+  "cat": "p",
+  "pic": "backpack",
+  "en": {
+   "title": "Stiff back after a long flight? Here's how to loosen up",
+   "lead": "The holiday was lovely. The seat was not. If you came home with a suitcase of laundry and a back that won't straighten, start here.",
+   "mins": 2
+  },
+  "zh": {
+   "title": "坐完长途飞机腰背僵硬？回家后这样放松",
+   "lead": "假期很开心，机位却不太舒服。如果您带回一箱脏衣服，还有一个直不起来的腰，不妨从这里开始。",
+   "mins": 2
+  }
+ }
+]
