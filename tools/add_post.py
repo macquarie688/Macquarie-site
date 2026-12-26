@@ -11,8 +11,8 @@ draft.json:
  "zh": {"title": "", "lead": "", "body": "same structure, Simplified Chinese"}}
 cat: n = new to chiropractic, p = pain and conditions, l = living well.
 
-Pictures. Every post opens with a cute animation of Bony, the clinic's little stack of
-vertebrae. Pick the one that fits the topic, and not one used in the last 4 posts:
+Pictures. Every post opens with a cute animation of a mini Dr Disney or mini
+Dr Ayden (they swap at random hours). Pick the one that fits the topic, and not one used in the last 4 posts:
   wave (hello, first visit, general)   desk (sitting, office, laptop)
   phone (tech neck, screens)           sleep (pillow, mattress, waking up stiff)
   stretch (stiffness, mobility)        run (running, knee, ankle, heel)
