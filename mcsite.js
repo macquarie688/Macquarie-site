@@ -36,7 +36,7 @@ else v.a[nm]=String(x)}
 kids(n,sc,v.k);out.push(v)}
 function kids(n,sc,out){for(var c=n.firstChild;c;c=c.nextSibling)make(c,sc,out)}
 function pic(el,s){el.setAttribute('src',BASE+'p/'+s.slice(7)+'.webp')}
-function setA(el,k,x){if(k==='src'&&x.indexOf('/_blob/')===0){if(el.localName==='audio')el.setAttribute('src',SND);else pic(el,x)}else if(k==='src'&&x.indexOf('/_anim/')===0)el.setAttribute('src',BASE+'a/'+x.slice(7)+(WHO?'-b':'')+'.svg');else el.setAttribute(k,x)}
+function setA(el,k,x){if(k==='src'&&x.indexOf('/_blob/')===0){if(el.localName==='audio')el.setAttribute('src',SND);else pic(el,x)}else if(k==='src'&&x.indexOf('/_anim/')===0)el.setAttribute('src',BASE+'a/'+x.slice(7)+(WHO?'-b':'')+'.svg?d='+TODAY);else el.setAttribute(k,x)}
 function born(v){var el;
 if(v.c)el=D.createComment('');else if('x' in v)el=D.createTextNode(v.x);
 else{el=D.createElementNS(v.ns,v.g);for(var k in v.a)setA(el,k,v.a[k]);v.k.forEach(function(c){el.appendChild(born(c))});for(k in v.p)el[k]=v.p[k];if(typeof v.ref==='function')v.ref(el)}
@@ -86,7 +86,7 @@ draw();if(me.componentDidMount)me.componentDidMount();videos();
 W.MCREADY=1;H.classList.add('mc','mcok');
 if(location.hash){var h=D.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
 function start(){prep();if(D.body)go();else D.addEventListener('DOMContentLoaded',go)}
-if(MINI)Promise.race([fetch(BASE+'m/'+HOME+'.json?d='+TODAY).then(function(r){if(!r.ok)throw 0;return r.json()}),new Promise(function(_,no){setTimeout(no,5000)})]).then(function(j){P=j;start()}).catch(function(){if(!W.MCREADY){P=DATA.pages[key];start()}});
+if(MINI)Promise.race([fetch(BASE+'m/'+HOME+'.json?d='+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw 0;return r.json()}),new Promise(function(_,no){setTimeout(no,5000)})]).then(function(j){P=j;start()}).catch(function(){if(!W.MCREADY){P=DATA.pages[key];start()}});
 else if(!LIST||(!DAY&&q.get('a')&&DATA.zh[q.get('a')]))start();
 else if(DAY)Promise.all([pull(DAY+'.json'),pull('index.json').catch(function(){return[]})]).then(function(r){fill(r[0],r[1]);start()},function(){DAY='';P=DATA.pages[ZH?'Zh-Blog':'Blog'];start()});
 else pull('index.json').then(function(r){W.MCPOSTS=r;start()},start);
