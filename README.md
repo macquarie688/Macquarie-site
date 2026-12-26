@@ -12,6 +12,10 @@ The home page takes turns by day (Singapore time): the animated one in `m/en.jso
 
 The language link in every header is a menu (English, Chinese, Malay, Tamil). Malay and Tamil cover the home page (animated and classic), First visit and Contact: `?lang=ms` or `?lang=ta` on `/`, `/special` and `/contact-us`. Their files are `m/ms*.json` and `m/ta*.json`. If one can't load, the English page shows. Blog posts are in English and Chinese only.
 
+## Logo
+
+The header logo is an inline drawing: the English wordmark, then 麦钶瑞 / 脊椎矫正 as outlines made by `tools/home/zhlogo.py`, so it looks the same on every phone.
+
 ## Festive extras (until 31 Dec 2026)
 
 `festive()` in `mcsite.js` drops snowflakes for about 2.6 seconds when a page opens and shows a small card that plays the official "Last Christmas" video from YouTube. Both stop by themselves at midnight on 31 December 2026, Singapore time. The source is `tools/home/festive.js`; `addfest.py` puts it into `mcsite.js`.
