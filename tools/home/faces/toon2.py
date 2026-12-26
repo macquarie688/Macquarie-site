@@ -88,6 +88,7 @@ def base(n):
     lc+=B((((xx-hx)/42.)**2+((yy-hy)/9.)**2<1).astype(np.float32),5)[...,None]*34;t=t*(1-lm)+lc*lm
     if n=='d':
         t=fill(t,ell(t.shape,(205,392,690,556)))
+        t=fill(t,ell(t.shape,(456,796,508,878)))   # shadow of the glasses' nose pad, not a mole
         for p in([(236,640),(300,606),(376,624)],[(490,626),(588,588),(690,634)]):
             t=t*.3+.7*stroke(t,p,19,(38,46,66))
     return t,full
