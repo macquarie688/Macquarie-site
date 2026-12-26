@@ -56,14 +56,17 @@ def blob(x,y,rx,ry,cls): return f'<g transform="translate({x},{y})"><g class="{c
 edge=lambda d,cls:f'<g class="{cls}">'+stroke(d,HT,15,' opacity=".85"')+'</g>'
 def desk(L):   # slouched: the front closes, the back opens, the disc bulges back
     s=S_();s.css+='.u,.di{transform-origin:850px 1030px}.ge{transform-origin:715px 1012px}'
-    b=low(s,'translate(0,-4px) rotate(8deg)',s.mv('di','none'),s.fr('ge','none','translate(-62px,-6px) rotate(4deg) scale(.98,1.14)'),blob(545,1000,34,50,s.fr('bu','translate(16px,0) scale(.5,.7)','translate(-14px,-6px)')),over='')
+    b=low(s,'translate(0,-4px) rotate(8deg)',s.mv('di','none'),s.fr('ge','none','translate(-62px,-6px) rotate(4deg) scale(.98,1.14)'),blob(545,1000,34,50,s.fr('bu','translate(16px,0) scale(.5,.7)','translate(-14px,-6px)')),over='',red=s.op('nr',43,44))
+    s.css+='.nf{animation:nf .7s ease-in-out infinite}@keyframes nf{0%,45%{opacity:1}60%,85%{opacity:.08}}'
+    b=b.replace('<g class="nr">','<g class="nr"><g class="nf">');q=b.index('class="fw"/></g>');b=b[:q]+'class="fw"/></g></g>'+b[q+len('class="fw"/></g>'):]
     return b.replace('@@','')+glow(330,170,54,s.op('gl',36,48))+arrow(556,96,14,s.op('ar',20,28))+lab(548,226,L[0],(520,206),(470,180))+lab(330,330,L[1],(326,306),(306,226)),s.css+PU
+FG=f'<g class="pu"><circle cx="236" cy="164" r="40" fill="{HT}" opacity=".22"/><circle cx="236" cy="164" r="25" fill="{HT}" opacity=".34"/></g>'
 def drive(L):  # sitting plus every bump: the disc loses height and water
     s=S_();s.css+='.ge{transform-origin:715px 1012px}'
-    b=low(s,'translate(0,17px)',s.mv('di','none'),s.fr('ge','none','translate(0,10px) scale(1.12,.42)'),blob(545,1008,30,34,s.fr('bu','translate(16px,0) scale(.5,.8)','translate(-12px,0)')),blob(903,1026,30,34,s.fr('bv','translate(-16px,0) scale(.5,.8)','translate(10px,0)')),jig=True)
+    b=low(s,'translate(0,17px)',s.mv('di','none'),s.fr('ge','none','translate(0,10px) scale(1.12,.42)'),blob(545,1008,30,34,s.fr('bu','translate(16px,0) scale(.5,.8)','translate(-12px,0)')),blob(903,1026,30,34,s.fr('bv','translate(-16px,0) scale(.5,.8)','translate(10px,0)')),jig=True,nv=s.fr('nv','none','translate(-5px,8px) scale(.985,.95)',34,46),red=s.op('nr',46,54))
     dr=lambda x,y,c:G(f'translate({x},{y})',f'<path d="M0 -25Q18 0 0 13Q-18 0 0 -25Z" fill="#6cc4ef" stroke="#1f6f95" stroke-width="3.500" stroke-linejoin="round"/>',c)
     s.css+=''.join(f'.{n}{{animation:{k} 2.2s ease-in {d}s infinite}}' for n,k,d in(('da','dq',0),('db','dq',-1.1),('dc','dp',-.5),('dd','dp',-1.6)))+'@keyframes dp{0%{transform:translate(-30px,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(12px,30px);opacity:0}}@keyframes dq{0%{transform:translate(26px,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-22px,26px);opacity:0}}'
-    return b.replace('@@','')+f'<g class="{s.op("dr",26,34)}">{dr(586,190,"dc")}{dr(590,204,"dd")}{dr(316,186,"da")}{dr(310,200,"db")}</g>'+arrow(462,70,0,s.op('ar',18,26))+arrow(450,300,180,'ar')+lab(548,258,L[0],(526,236),(500,196))+lab(330,330,L[1],(326,306),(306,226)),s.css+PU
+    return b.replace('@@','')+f'<g class="{s.op("dr",26,34)}">{dr(586,190,"dc")}{dr(590,204,"dd")}{dr(316,186,"da")}{dr(310,200,"db")}</g>'+arrow(462,70,0,s.op('ar',18,26))+arrow(450,300,180,'ar')+lab(548,258,L[0],(526,236),(500,196))+glow(300,186,50,s.op('gl',44,52))+f'<g class="gl">{FG}</g>'+bolt(268,262,.8,s.op('bo',50,58))+lab(356,346,L[1],(346,322),(328,256))+lab(112,52,L[2],(130,64),(226,152)),s.css+PU
 def lift(L):   # round back, heavy box: the gel breaks out at the back and hits the nerve
     s=S_();s.css+='.u{transform-origin:850px 1030px}.ge{transform-origin:715px 1012px}'
     leak=f'<g transform="translate(520,1000)"><g class="{s.fr("lk","translate(62px,6px) scale(.1,.4)","none",42,54)}"><path d="M100 -20C64 -20 34 -22 14 -28C-10 -44 -50 -38 -52 0C-52 40 -12 48 14 30C34 18 64 22 100 24Z" fill="{GEL}"/><path d="M76 -20C54 -20 34 -22 14 -28C-10 -44 -50 -38 -52 0C-52 40 -12 48 14 30C34 18 54 20 76 22" fill="none" stroke="{GELD}" stroke-width="6" stroke-linecap="round"/><path d="M-32 -12q6 -12 20 -13" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g></g>'
@@ -141,6 +144,6 @@ def air(f):
 desk,drive,lift,gym=map(air,(desk,drive,lift,gym))
 IN=dict(desk=desk,phone=phone,drive=drive,lift=lift,gym=gym,sleep=sleep)
 if __name__=='__main__':
-    T_=dict(desk=('Disc','Nerve'),drive=('Disc','Nerve'),lift=('Disc','Nerve'),phone=('Ligament','Bone'),gym=('Back muscle','Spine'),sleep=('Joint','Muscle'))
+    T_=dict(desk=('Disc','Nerve'),drive=('Disc','Nerve','Facet joint'),lift=('Disc','Nerve'),phone=('Ligament','Bone'),gym=('Back muscle','Spine'),sleep=('Joint','Muscle'))
     for k,f in IN.items():
         b,c=f(T_[k]);open(f'/home/claude/m/anim/in_{k}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>{c}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{b}</svg>');print(k,len(b)+len(c),end=' ')
