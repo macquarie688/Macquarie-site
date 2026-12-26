@@ -22,7 +22,7 @@ The header logo is an inline drawing: the English wordmark, then 迈钶瑞 / 脊
 
 ## Festive extras (until 31 Dec 2026)
 
-`festive()` in `mcsite.js` drops snowflakes for about 2.6 seconds when a page opens and shows a small card that plays the official "Last Christmas" video from YouTube. Both stop by themselves at midnight on 31 December 2026, Singapore time. The source is `tools/home/festive.js`; `addfest.py` puts it into `mcsite.js`.
+Snowflakes for about 2.6 seconds when a page opens (`tools/home/festive.js`, put in by `addfest.py`) and Santa hats on every caricature (`tools/home/hats.py`; the blog pictures with hats are in `a/x/`). Both stop by themselves at midnight on 31 December 2026, Singapore time. Run `hats.py` last, after any redraw of the caricatures.
 
 ## How the animated home page is built
 

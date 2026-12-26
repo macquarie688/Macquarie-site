@@ -41,7 +41,7 @@ else v.a[nm]=String(x)}
 kids(n,sc,v.k);out.push(v)}
 function kids(n,sc,out){for(var c=n.firstChild;c;c=c.nextSibling)make(c,sc,out)}
 function pic(el,s){el.setAttribute('src',BASE+'p/'+s.slice(7)+'.webp')}
-function setA(el,k,x){if(k==='src'&&x.indexOf('/_blob/')===0){if(el.localName==='audio')el.setAttribute('src',SND);else pic(el,x)}else if(k==='src'&&x.indexOf('/_anim/')===0)el.setAttribute('src',BASE+'a/'+x.slice(7)+(WHO?'-b':'')+'.svg?d='+TODAY);else el.setAttribute(k,x)}
+function setA(el,k,x){if(k==='src'&&x.indexOf('/_blob/')===0){if(el.localName==='audio')el.setAttribute('src',SND);else pic(el,x)}else if(k==='src'&&x.indexOf('/_anim/')===0)el.setAttribute('src',BASE+(Date.now()<Date.UTC(2026,11,31,16)?'a/x/':'a/')+x.slice(7)+(WHO?'-b':'')+'.svg?d='+TODAY);else el.setAttribute(k,x)}
 function born(v){var el;
 if(v.c)el=D.createComment('');else if('x' in v)el=D.createTextNode(v.x);
 else{el=D.createElementNS(v.ns,v.g);for(var k in v.a)setA(el,k,v.a[k]);v.k.forEach(function(c){el.appendChild(born(c))});for(k in v.p)el[k]=v.p[k];if(typeof v.ref==='function')v.ref(el)}
