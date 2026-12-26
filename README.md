@@ -7,3 +7,11 @@ Files for www.macquariechiropractic.com. Squarespace loads `mcsite.js`, which dr
 Do not delete or rename these files, and keep this repository public, or the website falls back to the old Squarespace pages.
 
 The home page takes turns by day (Singapore time): the animated one in `m/en.json` and `m/zh.json`, then the classic one inside `mcsite.js`. Add `?look=animated` or `?look=classic` to see either one. The caricatures of Dr Disney and Dr Ayden swap at random hours; `?mini=disney` or `?mini=ayden` shows one. If the animated page can't load, the classic one shows.
+
+## Four languages
+
+The language link in every header is a menu (English, Chinese, Malay, Tamil). Malay and Tamil cover the home page (animated and classic), First visit and Contact: `?lang=ms` or `?lang=ta` on `/`, `/special` and `/contact-us`. Their files are `m/ms*.json` and `m/ta*.json`. If one can't load, the English page shows. Blog posts are in English and Chinese only.
+
+## How the animated home page is built
+
+The scripts are in `tools/home/`: `cari.py` and `anim.py` draw the caricatures, `inside.py` the spine close-ups, `tr1.py` and `tr2.py` hold the Malay and Tamil wording, and `minipage.py` writes every file in `m/`. They expect to run from `/home/claude/m`.
