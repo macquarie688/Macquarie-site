@@ -14,7 +14,7 @@ The language link in every header is a menu (English, Chinese, Malay, Tamil). Ma
 
 ## Logo
 
-The header logo is an inline drawing: the English wordmark, then 麦钶瑞 / 脊椎矫正 as outlines made by `tools/home/zhlogo.py`, so it looks the same on every phone.
+The header logo is an inline drawing: the English wordmark, then 迈钶瑞 / 脊椎矫正 as outlines made by `tools/home/zhlogo.py`, so it looks the same on every phone.
 
 ## Festive extras (until 31 Dec 2026)
 
