@@ -23,7 +23,7 @@ def car(n,t,w,vb='0 0 600 400',st=''):
         f=FC[q];s=s.replace(f'<use href="#mcf-{q}-smile"/>',f'<use href="#mcf-{q}-smile"/><image class="ou" x="{f["x"]}" y="{f["y"]}" width="{f["w"]}" height="{f["h"]}" href="data:image/webp;base64,{f["img"]["ouch"]}"/>')
     s=re.sub(r'<use href="#mcf-.-blink"/>','',s);s=re.sub(r'viewBox="[^"]*"',f'viewBox="{vb}" style="width:{w}px;display:block;{st}"',s,1);return f'<div data-t="{t}">{s}</div>'
 def foot(i,dark=False):
-    dots=''.join(f'<i style="width:{34 if k==i else 14}px;height:14px;border-radius:9px;background:{(Y if dark else RED) if k==i else ("#8d4a5c" if dark else "#d9b9c0")}"></i>' for k in range(5))
+    dots=''.join(f'<i style="width:{34 if k==i else 14}px;height:14px;border-radius:9px;background:{(Y if dark else RED) if k==i else ("#8d4a5c" if dark else "#d9b9c0")}"></i>' for k in range(7))
     lg=f'<div style="background:#fff;border-radius:16px;padding:14px 20px;zoom:1.35">{LG}</div>' 
     return f'<footer>{lg}<div style="display:flex;gap:10px">{dots}</div></footer>'
 def ext():
@@ -83,7 +83,7 @@ if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350})
         for i,(c,d,h) in enumerate(S):
-            g.set_content(f'<meta charset=utf-8><style>{CSS}{SG.CSS}</style><body style="background:{c}">{h}{foot(i,d)}');g.wait_for_timeout(300)
+            g.set_content(f'<meta charset=utf-8><style>{CSS}{SG.CSS}</style><body style="background:{c}">{h}{foot((0,1,4,5,6)[i],d)}');g.wait_for_timeout(300)
             g.evaluate("document.querySelectorAll('[data-t]').forEach(e=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=+e.dataset.t}))");g.wait_for_timeout(150)
             print(i+1,g.evaluate('[document.documentElement.scrollHeight,document.documentElement.scrollWidth,document.querySelector("footer").getBoundingClientRect().bottom]'))
             g.screenshot(path=f'ig/slide-{i+1}.png')
