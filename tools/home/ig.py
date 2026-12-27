@@ -20,7 +20,7 @@ FC=json.load(open(R+'tools/home/faces/faces.json'))
 def car(n,t,w,vb='0 0 600 400',st=''):
     s=open(R+'a/'+n+'.svg').read()
     for q in 'dy':
-        f=FC[q];s=s.replace(f'<use href="#mcf-{q}-smile"/>',f'<use href="#mcf-{q}-smile"/><image x="{f["x"]}" y="{f["y"]}" width="{f["w"]}" height="{f["h"]}" href="data:image/webp;base64,{f["img"]["ouch"]}"/>')
+        f=FC[q];s=s.replace(f'<use href="#mcf-{q}-smile"/>',f'<use href="#mcf-{q}-smile"/><image class="ou" x="{f["x"]}" y="{f["y"]}" width="{f["w"]}" height="{f["h"]}" href="data:image/webp;base64,{f["img"]["ouch"]}"/>')
     s=re.sub(r'<use href="#mcf-.-blink"/>','',s);s=re.sub(r'viewBox="[^"]*"',f'viewBox="{vb}" style="width:{w}px;display:block;{st}"',s,1);return f'<div data-t="{t}">{s}</div>'
 def foot(i,dark=False):
     dots=''.join(f'<i style="width:{34 if k==i else 14}px;height:14px;border-radius:9px;background:{(Y if dark else RED) if k==i else ("#8d4a5c" if dark else "#d9b9c0")}"></i>' for k in range(5))
