@@ -98,6 +98,10 @@ root=D.createElement('div');root.id='mc';D.body.insertBefore(root,D.body.firstCh
 draw();if(me.componentDidMount)me.componentDidMount();videos();
 W.MCREADY=1;H.classList.add('mc','mcok');
 try{festive()}catch(e){}
+/* counts WhatsApp taps in Google Ads (goal "WhatsApp tap", observe only); the Google tag itself is loaded by Tag Manager */
+D.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null,t=Date.now();if(!a||!/^https:\/\/(api\.whatsapp\.com|wa\.me)\//.test(a.href)||t-(W.MCWA||0)<1500)return;W.MCWA=t;
+var g=W.gtag;if(typeof g!=='function'){W.dataLayer=W.dataLayer||[];g=function(){W.dataLayer.push(arguments)}}
+try{g('event','conversion',{send_to:'AW-16491797851/hEc8CJr789UdENu687c9',transport_type:'beacon'})}catch(x){}},true);
 if(location.hash){var h=D.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
 function festive(){
 if(Date.now()>=Date.UTC(2026,11,31,16))return; /* ends 31 Dec 2026, midnight Singapore time */
