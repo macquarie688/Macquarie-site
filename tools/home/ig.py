@@ -1,6 +1,7 @@
 import re,sys,math as M
 from playwright.sync_api import sync_playwright
 import inside as N
+import seg3 as SG
 R='/home/claude/macquarie-site/'
 from importlib.machinery import SourceFileLoader
 def logo():
@@ -63,7 +64,7 @@ li=lambda xs:'<ul>'+''.join(f'<li><b>{k}</b></li>' for k in xs)+'</ul>'
 ring=lambda x,y,rx,ry:f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="none" stroke="#ff2347" stroke-width="7"/>'
 S=[
 (W,1,f'<h1 style="color:#fff">Disc or<br>facet joint?</h1><p class="big" style="color:{Y}">3 ways to tell which one hurts</p><div class="pic" style="background:{PE};height:600px">{car("desk",3300,1000,"20 20 560 350")}</div>'),
-(MINT,0,f'<h2>Every level of your spine has 3 joints</h2><div class="pic" style="background:#fff;height:600px"><svg viewBox="130 0 460 400" style="width:760px">{seg()}</svg></div><div class="two"><div style="border-color:#e58a90"><b>1 disc</b>at the front. Your cushion.</div><div style="border-color:#8fd0ea"><b>2 facet joints</b>at the back. Your hinges.</div></div>'),
+(MINT,0,f'<h2>Every level of your spine has 3 joints</h2><div class="vw"><div><u>From the side</u><svg viewBox="-238 -150 456 460">{SG.side()}</svg><em style="left:22px">Back</em><em style="right:22px">Front</em></div><div><u>From above</u><svg viewBox="-238 -232 476 470">{SG.top()}</svg><em style="top:84px;bottom:auto;left:22px">Front</em><em style="left:22px">Back</em></div></div><div class="two"><div style="border-color:#e58a90"><b><i>1</i>Disc</b>One at the front. Your cushion.</div><div style="border-color:#46b9e6"><b><i>2</i><i>3</i>Facet joints</b>Two at the back. Your hinges.</div></div>'),
 (PE,0,f'<div style="display:flex;gap:30px"><span class="n" style="flex:none">1</span><h2 style="font-size:74px">It could be your disc if it hurts more when you</h2></div>{li(["Sit for long","Slouch or bend forward","Feel it shoot down your leg"])}<div class="pic ex"><div class="l">{car("desk",3300,350,"128 20 275 338")}</div><div class="z" style="background:#fff3ef"><svg viewBox="0 0 572 384" style="width:576px;display:block;overflow:visible">{flex()}</svg></div></div><div class="lg l3"><span><b>A</b>Front of the disc is squeezed</span><span><b>B</b>Disc pushes back and pinches the nerve</span><span><b>C</b>Ligament behind it stretches and inflames</span></div>'),
 (MINT,0,f'<div style="display:flex;gap:30px"><span class="n" style="flex:none">2</span><h2 style="font-size:74px">It could be your facet joints if it hurts more when you</h2></div>{li(["Lean back","Twist or turn","Stand for long"])}<div class="pic ex"><div class="l">{car("stretch-b",1900,350,"85 2 320 392")}<i></i></div><div class="z"><svg viewBox="10 0 530 372" style="width:560px;display:block">{ext()}</svg></div></div><div class="lg"><span><b>A</b>Facet joint jams and inflames</span><span><b>B</b>Back of the disc is squeezed</span></div>'),
 ("#fff3cf",0,f'<span class="n">3</span><h2>A bit of both? Very common.</h2><p>We check first, then match the treatment to the joint.</p><div class="rows"><div><b>Stiff facet joint</b>Hands-on adjustment</div><div><b>Disc under pressure</b>Hill DT and Leander tables</div><div><b>Muscles and nerves</b>BTL Super Inductive and shockwave</div></div><p class="sm">Go to A&amp;E for new leg weakness, numbness around the groin, or trouble controlling your bladder or bowels.</p>')]
@@ -82,7 +83,7 @@ if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350})
         for i,(c,d,h) in enumerate(S):
-            g.set_content(f'<meta charset=utf-8><style>{CSS}</style><body style="background:{c}">{h}{foot(i,d)}');g.wait_for_timeout(300)
+            g.set_content(f'<meta charset=utf-8><style>{CSS}{SG.CSS}</style><body style="background:{c}">{h}{foot(i,d)}');g.wait_for_timeout(300)
             g.evaluate("document.querySelectorAll('[data-t]').forEach(e=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=+e.dataset.t}))");g.wait_for_timeout(150)
             print(i+1,g.evaluate('[document.documentElement.scrollHeight,document.documentElement.scrollWidth,document.querySelector("footer").getBoundingClientRect().bottom]'))
             g.screenshot(path=f'ig/slide-{i+1}.png')
