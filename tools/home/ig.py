@@ -7,7 +7,8 @@ from importlib.machinery import SourceFileLoader
 def logo():
     s=open(R+'m/en.json').read();m=re.search(r'<svg role=\\"img\\" aria-label=\\"Macquarie Chiropractic.*?</svg>',s)
     return m[0].replace('\\"','"').replace('\\n','')
-LG=logo()
+import base64
+LG='<div style="display:flex;align-items:center;gap:12px"><img alt="" style="width:44px;height:56px;object-fit:contain" src="data:image/webp;base64,'+base64.b64encode(open(R+'p/29fc49cbf922b8d236b2250fff06037f.webp','rb').read()).decode()+'">'+logo()+'</div>'
 INK,W,RED,Y,MINT,PE='#3d0a18','#571024','#a81e3a','#ffc93c','#dff0ea','#fdeee9'
 def seg(ang=0,disc='#e58a90',fac='#8fd0ea',discg='',facg=''):
     b=N.vc(132,92)
@@ -24,7 +25,7 @@ def car(n,t,w,vb='0 0 600 400',st=''):
     s=re.sub(r'<use href="#mcf-.-blink"/>','',s);s=re.sub(r'viewBox="[^"]*"',f'viewBox="{vb}" style="width:{w}px;display:block;{st}"',s,1);return f'<div data-t="{t}">{s}</div>'
 def foot(i,dark=False):
     dots=''.join(f'<i style="width:{34 if k==i else 14}px;height:14px;border-radius:9px;background:{(Y if dark else RED) if k==i else ("#8d4a5c" if dark else "#d9b9c0")}"></i>' for k in range(11))
-    lg=f'<div style="background:#fff;border-radius:16px;padding:14px 20px;zoom:1.35">{LG}</div>' 
+    lg=f'<div style="background:#fff;border-radius:16px;padding:10px 18px;zoom:1.35">{LG}</div>' 
     return f'<footer>{lg}<div style="display:flex;gap:10px">{dots}</div></footer>'
 def ext():
     """leaning back: facet joint jams and swells, back edge of the disc is squeezed, gel moves to the front"""
