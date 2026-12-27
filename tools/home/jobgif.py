@@ -57,7 +57,7 @@ def pain(t):
     back=ez(k/.15);cv=lambda q:(110-206*math.sin(math.radians(q)),62-206*math.cos(math.radians(q)))
     return G.DEF+f'<g transform="translate(0,22)">{s}{sw}<g opacity="{r:.2f}">{ry}</g>{aw}{pin(-190,-96,-72,cy-8,"A",r)}{pin(128,176,62,96,"B",ar)}</g>',r,ar,1650*k,r
 JOB=dict(
- pain=dict(f=pain,T=5,bg='#dff0ea',i=5,h='It could be your facet joints if it hurts more when you',ul=("Lean back","Twist or turn","Stand for long"),n=2,car=('stretch-b',300,'78 -18 404 404'),k=(('A','Facet joint jams and inflames'),('B','Back of the disc is squeezed')),vb='-300 -168 600 470'),
+ pain=dict(f=pain,T=5,bg='#dff0ea',i=5,h='It could be your facet joints if it hurts more when you',ul=("Lean back","Twist or turn","Stand for long"),n=2,car=('stretch-b',300,'78 -18 404 404'),k=(('A','Facet joint jams and inflames'),('B','Back of the disc is squeezed')),vb='-300 -190 600 518'),
  disc=dict(f=disc,T=3,bg='#fff3cf',i=2,h='Your disc is your built-in cushion',p='Every step you take, it squashes to soak up the load, then springs back.',car=('jump',300,'95 -32 410 410'),k=(('You land','The disc squashes and spreads the load'),('You lift off','It springs back into shape')),vb='-300 -168 600 504'),
  facet=dict(f=facet,T=4,bg='#dff0ea',i=3,h='Your facet joints guide every move',p='They glide like small hinges, and stop you bending or twisting too far.',car=('stretch-b',300,'78 -18 404 404'),k=(('Bend forward','The joints glide open'),('Lean back','The joints glide closed')),vb='-300 -184 600 504'))
 CSS=F.CSS+'''.top p{font-size:46px;font-weight:500;line-height:1.28}.zm .k{gap:52px}.zm .k div{font-size:33px}.zm .k strong{display:block;color:#a81e3a;font-size:40px;font-weight:800;margin-bottom:6px;line-height:1.1}.top .pic{align-items:center}'''
@@ -66,8 +66,8 @@ def html(J):
     k=''.join(f'<div><strong>{a}</strong>{b}</div>' for a,b in J['k'])
     H=f'<h2 style="font-size:82px">{J["h"]}</h2>';B=f'<p>{J["p"]}</p>' if 'p' in J else ig.li(J['ul']);X=''
     if 'n' in J:
-        H=f'<div style="display:flex;gap:30px"><span class="n" style="flex:none">{J["n"]}</span><h2 style="font-size:74px">{J["h"]}</h2></div>'
-        k=''.join(f'<div><b>{a}</b>{b}</div>' for a,b in J['k']);X='.top .pic{height:280px}.zm{height:500px}.top .pic{position:relative}.top .pic u{position:absolute;left:78px;top:136px;width:76px;height:76px;border-radius:50%;background:radial-gradient(#ff2347cc,#ff234766 55%,#ff234700 72%)}'
+        H=f'<div style="display:flex;gap:30px"><h2 style="font-size:74px">{J["h"]}</h2></div>'
+        k=''.join(f'<div><b>{a}</b>{b}</div>' for a,b in J['k']);X='.top .pic{position:relative}.top .pic u{position:absolute;left:78px;top:144px;width:76px;height:76px;border-radius:50%;background:radial-gradient(#ff2347cc,#ff234766 55%,#ff234700 72%)}'
         c+='<u class="gl"></u>'
     return f'''<meta charset=utf-8><style>{CSS}{X}</style><body style="background:{J['bg']};gap:30px">{H}<div class="top"><div class="pic">{c}</div>{B}</div><div class="zm"><svg viewBox="{J['vb']}" id="z"></svg><div class="k">{k}</div></div>{ig.foot(J['i'])}'''
 def shoot(g,J,t,path):
