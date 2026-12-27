@@ -32,6 +32,10 @@ The scripts are in `tools/home/`: `cari.py` and `anim.py` draw the caricatures, 
 
 Ten scenes (MRT, soccer, pickleball, bus, skiing, running, basketball, golf, cycling, badminton), each ending in a fall or injury. The scene changes every 15 minutes; `?act=skiing` shows one. Drawn by `tools/home/sports.py`, put into `m/en|zh|ms|ta.json` by `rotate.py`.
 
+## Blog animations
+
+Every post opens with a joint moving on the inside: `a/j-*.svg`, drawn by `python3 tools/home/joints.py a`. `tools/add_post.py` lists them and stops one repeating within 6 posts. The older cartoon pictures still work for older posts.
+
 ## The doctors' faces (26 Dec 2026)
 The heads on the animated home page and in `a/*.svg` are illustrations traced from the real profile photos in `p/`.
 - `tools/home/faces/toon2.py` makes the drawing and its expressions (smile, blink, happy, shut, ouch, wow), `export.py` writes `faces.json`. Work folder: `crop.py` needs the two photos as `d.png` (Dr Disney, 499 x 750) and `y.png` (Dr Ayden, 662 x 892).

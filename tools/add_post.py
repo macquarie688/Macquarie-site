@@ -11,14 +11,14 @@ draft.json:
  "zh": {"title": "", "lead": "", "body": "same structure, Simplified Chinese"}}
 cat: n = new to chiropractic, p = pain and conditions, l = living well.
 
-Pictures. Every post opens with a cute animation of a mini Dr Disney or mini
-Dr Ayden (they swap at random hours). Pick the one that fits the topic, and not one used in the last 4 posts:
-  wave (hello, first visit, general)   desk (sitting, office, laptop)
-  phone (tech neck, screens)           sleep (pillow, mattress, waking up stiff)
-  stretch (stiffness, mobility)        run (running, knee, ankle, heel)
-  lift (lifting, carrying, lower back) drive (driving, commuting)
-  gym (weights, shoulder, elbow)       badminton (racket sports, golf, elbow, shoulder)
-  backpack (school bags, walking, travel)   jump (feeling better, holidays, good news)
+Pictures. Every post opens with an animation that shows a joint moving on the
+inside. The owner wants a different one each day: pick the one closest to the
+topic, and write the post so it matches. Not one used in the last 6 posts.
+  j-facet (lower back stiffness, facet joints, adjustment)   j-disc (disc, sciatica, sitting, lifting, decompression)
+  j-neck (neck, headache, phone, pillow, desk)   j-shoulder (shoulder, swimming, badminton, sleeping on one side)
+  j-elbow (tennis or golf elbow, carrying)       j-wrist (typing, phone thumb, gym)
+  j-hip (hip, long sitting, walking, ageing)     j-knee (knee, stairs, running)
+  j-ankle (ankle, sprains, footwear)             j-heel (heel pain, plantar fascia, standing all day)
 """
 import sys, re, json, os, difflib, datetime
 from zoneinfo import ZoneInfo
@@ -42,9 +42,9 @@ def need(ok, msg):
 need(re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+){1,7}', d.get('slug', '')), 'slug: 2 to 8 lowercase words with hyphens')
 need(d['slug'] not in DATA['zh'] and d['slug'] not in [p['slug'] for p in index], 'slug already used')
 need(d.get('cat') in ('n', 'p', 'l'), 'cat must be n, p or l')
-PICS = ('wave', 'desk', 'phone', 'sleep', 'stretch', 'run', 'lift', 'drive', 'gym', 'badminton', 'backpack', 'jump')
+PICS = ('j-facet', 'j-disc', 'j-neck', 'j-shoulder', 'j-elbow', 'j-wrist', 'j-hip', 'j-knee', 'j-ankle', 'j-heel')
 need(d.get('pic') in PICS, 'pic must be one of ' + ', '.join(PICS))
-need(d.get('pic') not in [p['pic'] for p in index[:4]], 'that animation was used in the last 4 posts, pick another')
+need(d.get('pic') not in [p['pic'] for p in index[:6]], 'that animation was used in the last 6 posts, pick another')
 need(not any(p['date'] == today for p in index), "today's post is already up")
 BAN = {'en': r"\bguarantee|100%|\bcures?\b|\bcured\b|\bpermanent|\bmiracle|\bbest chiropract|#1|\bno\.? ?1\b|\brisk[- ]free\b|\bpainless\b|\u2014|\bpatient (?:told|said)\b|\bstudies (?:show|prove)\b",
        'zh': r'根治|治愈|保证|百分之百|100%|永久|奇迹|第一名|最好的脊椎|零风险|无风险'}
