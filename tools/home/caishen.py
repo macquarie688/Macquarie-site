@@ -7,7 +7,9 @@ P=lambda d,f,x=O:f'<path d="{d}" fill="{f}" {x}/>'
 L=lambda d,c,w,x='':f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" {x}/>'
 G=lambda t,x:f'<g transform="{t}">{x}</g>'
 mir=lambda x:x+G('scale(-1,1)',x)
-FC=ig.FC;ZF="'ZCOOL XiaoWei','Ma Shan Zheng','Noto Serif CJK SC',serif"
+import copy,smile
+FC=copy.deepcopy(ig.FC);FC['d']['img']['smile']=smile.grin(FC['d']['img']['smile'],15,9)[0]
+ZF="'ZCOOL XiaoWei','Ma Shan Zheng','Noto Serif CJK SC',serif"
 def swirl(x,y,s=1,c=GO,r=0): return G(f'translate({x},{y}) rotate({r}) scale({s})',L('M-16 6C-20 -8 -2 -12 -2 -1C-2 5 -10 5 -9 0M-2 0C2 -14 18 -10 16 2C15 9 7 8 8 2M-16 6Q0 13 16 2',c,3.4))
 DEF=f'''<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".55" stop-color="{GO}"/><stop offset="1" stop-color="#e2a026"/></linearGradient><radialGradient id="jw" cx=".35" cy=".3"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".4" stop-color="#e3223a"/><stop offset="1" stop-color="#9c0f24"/></radialGradient><radialGradient id="pl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9cfc6"/></radialGradient>
 <clipPath id="rb"><path d="M-60 6Q-78 14 -84 46L-112 246Q0 270 112 246L84 46Q78 14 60 6Q0 -14 -60 6Z"/></clipPath><radialGradient id="bg" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#d9263f"/><stop offset=".6" stop-color="#a81229"/><stop offset="1" stop-color="#6d0a1c"/></radialGradient></defs>'''
