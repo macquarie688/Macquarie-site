@@ -20,9 +20,9 @@ The language link in every header is a menu (English, Chinese, Malay, Tamil). Ma
 
 The header logo is an inline drawing: the English wordmark, then 迈钶瑞 / 脊椎矫正 as outlines made by `tools/home/zhlogo.py`, so it looks the same on every phone.
 
-## Festive extras (until 31 Dec 2026)
+## Festive extras (taken off 28 Dec 2026)
 
-Snowflakes for about 2.6 seconds when a page opens (`tools/home/festive.js`, put in by `addfest.py`) and Santa hats on every caricature (`tools/home/hats.py`; the blog pictures with hats are in `a/x/`). Both stop by themselves at midnight on 31 December 2026, Singapore time. Run `hats.py` last, after any redraw of the caricatures.
+The snowflakes and Santa hats were removed on 28 December 2026 at the owner's request. Don't run `tools/home/hats.py` or `addfest.py` unless he asks for them again (change the end date first). `a/x/` holds the old pictures with hats and is no longer used.
 
 ## How the animated home page is built
 

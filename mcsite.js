@@ -41,7 +41,7 @@ else v.a[nm]=String(x)}
 kids(n,sc,v.k);out.push(v)}
 function kids(n,sc,out){for(var c=n.firstChild;c;c=c.nextSibling)make(c,sc,out)}
 function pic(el,s){el.setAttribute('src',BASE+'p/'+s.slice(7)+'.webp')}
-function setA(el,k,x){if(k==='src'&&x.indexOf('/_blob/')===0){if(el.localName==='audio')el.setAttribute('src',SND);else pic(el,x)}else if(k==='src'&&x.indexOf('/_anim/')===0)el.setAttribute('src',BASE+(x.indexOf('/_anim/j-')===0?'a/'+x.slice(7):(Date.now()<Date.UTC(2026,11,31,16)?'a/x/':'a/')+x.slice(7)+(WHO?'-b':''))+'.svg?d='+TODAY);else el.setAttribute(k,x)}
+function setA(el,k,x){if(k==='src'&&x.indexOf('/_blob/')===0){if(el.localName==='audio')el.setAttribute('src',SND);else pic(el,x)}else if(k==='src'&&x.indexOf('/_anim/')===0)el.setAttribute('src',BASE+(x.indexOf('/_anim/j-')===0?'a/'+x.slice(7):'a/'+x.slice(7)+(WHO?'-b':''))+'.svg?d='+TODAY);else el.setAttribute(k,x)}
 function born(v){var el;
 if(v.c)el=D.createComment('');else if('x' in v)el=D.createTextNode(v.x);
 else{el=D.createElementNS(v.ns,v.g);for(var k in v.a)setA(el,k,v.a[k]);v.k.forEach(function(c){el.appendChild(born(c))});for(k in v.p)el[k]=v.p[k];if(typeof v.ref==='function')v.ref(el)}
@@ -97,28 +97,11 @@ var st=D.createElement('style');st.textContent=DATA.base+un(P.c);D.head.appendCh
 root=D.createElement('div');root.id='mc';D.body.insertBefore(root,D.body.firstChild);
 draw();if(me.componentDidMount)me.componentDidMount();videos();
 W.MCREADY=1;H.classList.add('mc','mcok');
-try{festive()}catch(e){}
 /* counts WhatsApp taps in Google Ads (goal "WhatsApp tap", observe only); the Google tag itself is loaded by Tag Manager */
 D.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null,t=Date.now();if(!a||!/^https:\/\/(api\.whatsapp\.com|wa\.me)\//.test(a.href)||t-(W.MCWA||0)<1500)return;W.MCWA=t;
 var g=W.gtag;if(typeof g!=='function'){W.dataLayer=W.dataLayer||[];g=function(){W.dataLayer.push(arguments)}}
 try{g('event','conversion',{send_to:'AW-16491797851/hEc8CJr789UdENu687c9',transport_type:'beacon'})}catch(x){}},true);
 if(location.hash){var h=D.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
-function festive(){
-if(Date.now()>=Date.UTC(2026,11,31,16))return; /* ends 31 Dec 2026, midnight Singapore time */
-if(!(W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))snow();
-function snow(){
-var cv=D.createElement('canvas'),g=cv.getContext('2d');if(!g)return;
-var iw=W.innerWidth,ih=W.innerHeight,r=Math.min(2,W.devicePixelRatio||1),T=2600,n=Math.min(190,Math.round(iw*ih/5200)+30),F=[],S=[],i,t0=0;
-cv.width=iw*r;cv.height=ih*r;cv.className='mcsnow';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:9001;pointer-events:none';
-['#6fb4dc','#a5d3ec','#8cc4e4'].forEach(function(col,k){var q=D.createElement('canvas'),h=q.getContext('2d'),a,b;q.width=q.height=96;h.translate(48,48);h.lineCap='round';
-[[13,'rgba(255,255,255,.95)'],[6,col]].forEach(function(z){h.lineWidth=z[0];h.strokeStyle=z[1];h.beginPath();for(a=0;a<6;a++){h.save();h.rotate(a*Math.PI/3);h.moveTo(0,0);h.lineTo(0,-39);for(b=0;b<(k===1?1:2);b++){var y=-19-b*11,d=k===2?8:11-b*3;h.moveTo(-d,y-d*.8);h.lineTo(0,y);h.lineTo(d,y-d*.8)}h.restore()}h.stroke()});S.push(q)});
-for(i=0;i<n;i++){var z=Math.random();F.push({x:Math.random()*iw,y:-ih*1.1+Math.random()*ih*1.65,v:ih*(.95+z*.5)/T,s:13+z*21,a:Math.random()*6,w:(Math.random()-.5)*.004,p:Math.random()*6,k:i%3})}
-H.appendChild(cv);
-function f(t){if(!t0)t0=t;var e=t-t0;if(e>=T){cv.remove();return}
-g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,iw,ih);g.globalAlpha=Math.min(1,e/150,(T-e)/500);
-for(i=0;i<n;i++){var o=F[i],X=o.x+Math.sin(o.p+e/420)*14,Y=o.y+o.v*e;if(Y<-40||Y>ih+40)continue;g.save();g.translate(X,Y);g.rotate(o.a+o.w*e);g.drawImage(S[o.k],-o.s/2,-o.s/2,o.s,o.s);g.restore()}
-requestAnimationFrame(f)}
-requestAnimationFrame(f)}}
 function start(){prep();if(D.body)go();else D.addEventListener('DOMContentLoaded',go)}
 if(MF)pull(MF+'.json','m/').then(function(j){P=j;start()}).catch(function(){if(!W.MCREADY){P=DATA.pages[key];start()}});
 else if(!LIST||(!DAY&&q.get('a')&&DATA.zh[q.get('a')]))start();
