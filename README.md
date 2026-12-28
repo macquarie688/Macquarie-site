@@ -46,3 +46,7 @@ The heads on the animated home page and in `a/*.svg` are illustrations traced fr
 - `tools/home/swapfaces.py` puts them into `m/en|zh|ms|ta.json` and `a/*.svg`. Always run it last, after `minipage.py` / `anim.py`.
 - After a touch-up of the drawing: `export.py`, copy `faces.json`, then `python3 tools/home/newfaces.py`.
 - To go back to the drawn cartoons: `git checkout 5ed21bf -- a m/en.json m/zh.json m/ms.json m/ta.json`.
+
+## Orthotic videos (29 Dec 2026)
+
+`a/o-neck-back-*.mp4`, `a/o-lumbar-*.mp4` and `a/o-thoracic-*.mp4` come in `en`, `zh`, `ms` and `ta`. They play in Tradition x Technology on every home page and in the blog post on spinal orthotics. `tools/home/orthovideos.py` put them on the pages; the links are pinned to a commit, so after replacing a video update the commit in `m/*.json`, `mcsite.js` and the post. `tools/home/orthotics/` holds the scripts that draw them (`sim.py`, then `film.py`, then `words.py`).
