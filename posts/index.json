@@ -1,5 +1,21 @@
 [
  {
+  "slug": "heavy-school-bag-sore-shoulders",
+  "date": "2026-12-28",
+  "cat": "p",
+  "pic": "j-shoulder",
+  "en": {
+   "title": "Is your child's school bag too heavy? Check it before term starts",
+   "lead": "New shoes, name labels, covered books. There is one more thing to sort out before school reopens: the bag that has to carry it all.",
+   "mins": 2
+  },
+  "zh": {
+   "title": "孩子的书包太重了吗？开学前先检查一下",
+   "lead": "新鞋买了，姓名贴贴了，课本也包好了。开学前还有一件事别忘了：看看那个要装下这一切的书包。",
+   "mins": 2
+  }
+ },
+ {
   "slug": "facet-joint-vs-disc",
   "date": "2026-12-27",
   "cat": "p",
