@@ -24,6 +24,10 @@ The header logo is an inline drawing: the English wordmark, then 迈钶瑞 / 脊
 
 The snowflakes and Santa hats were removed on 28 December 2026 at the owner's request. Don't run `tools/home/hats.py` or `addfest.py` unless he asks for them again (change the end date first). `a/x/` holds the old pictures with hats and is no longer used.
 
+## New Year fireworks (1 January 2027 only)
+
+`newyear()` in `mcsite.js` (copy in `tools/home/newyear.js`) covers the screen with fireworks for 7 seconds, once per visit, on 1 January 2027 Singapore time. `?fireworks=1` shows it any day. It stops by itself.
+
 ## How the animated home page is built
 
 The scripts are in `tools/home/`: `cari.py` and `anim.py` draw the caricatures, `inside.py` the spine close-ups, `tr1.py` and `tr2.py` hold the Malay and Tamil wording, and `minipage.py` writes every file in `m/`. They expect to run from `/home/claude/m`.
