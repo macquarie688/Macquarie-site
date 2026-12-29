@@ -136,8 +136,10 @@ const go = (i, ms) => {
 cancelAnimationFrame(raf); i = Math.max(0, Math.min(N - 1, i));
 if (calm) { w.scrollTop = at(i); show(i); return; }
 w.classList.remove('snap');
-const a = w.scrollTop, b = at(i), t0 = performance.now(), T = ms || Math.min(900, 220 + Math.abs(b - a) * 1.1);
-const f = (t) => { const u = Math.min(1, (t - t0) / T), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; w.scrollTop = a + (b - a) * e; show(near()); if (u < 1) raf = requestAnimationFrame(f); else { w.scrollTop = b; show(i); stop(); } };
+let t0 = 0;
+const a = w.scrollTop, b = at(i), T = ms || Math.min(900, 220 + Math.abs(b - a) * 1.1);
+const f = (t) => { if (!t0) t0 = t;
+const u = Math.max(0, Math.min(1, (t - t0) / T)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; w.scrollTop = a + (b - a) * e; show(near()); if (u < 1) raf = requestAnimationFrame(f); else { w.scrollTop = b; show(i); stop(); } };
 raf = requestAnimationFrame(f);
 };
 const on = [], add = (t, e, f, o) => { t.addEventListener(e, f, o); on.push([t, e, f, o]); };
