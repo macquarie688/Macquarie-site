@@ -31,6 +31,8 @@ of the heading it sits under, 2 or later: choose the section that talks about it
 adds the picture itself and swaps between Dr Disney and Dr Ayden. Not one used in the last 4 posts.
   desk (sitting, slouching)  phone (looking down, neck)  drive  lift (bending the knees to lift)
   backpack (walking with a bag)  run  gym  badminton  sleep  stretch (side stretch)  jump (happy, moving freely)
+Every post also gets a line with a photo: who prepared it (owner's rule). The tool adds it from
+AUTHORS and takes turns; don't write one yourself.
 A draft whose body already holds one of our own videos needs no "move".
 """
 import sys, re, json, os, difflib, datetime, glob
@@ -54,6 +56,8 @@ if '--next' in sys.argv:
 else: SRC = sys.argv[1]
 queued = os.path.dirname(os.path.abspath(SRC)) == os.path.join(ROOT, 'queue')
 ART = '3d93d0bb3b05f88215bd5fa37f90954c86dde5f0'  # commit that holds the cartoons
+# Dr Ayden Emir's name goes on posts only after he has agreed: then set his last value to True.
+AUTHORS = [('Dr Disney Seow', '475e94963576d3821c5a1a9c4b74ecdb', True), ('Dr Ayden Emir', '00a1eff9d0cabfaaf52a1c931b2b84ed', False)]
 VID = re.compile(r'<video src="https://cdn\.jsdelivr\.net/gh/macquarie688/macquarie-site@[0-9a-f]{40}/a/[\w.-]+\.mp4" [^<>]*></video>')
 d = json.load(open(SRC, encoding='utf-8'))
 today = datetime.datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat()
@@ -107,14 +111,19 @@ if bad:
 if '--check' in sys.argv:
     print('OK'); sys.exit()
 d['date'] = today
+on = [a for a in AUTHORS if a[2]]
+last = json.load(open(os.path.join(ROOT, 'posts', index[0]['slug'] + '.json'), encoding='utf-8')).get('by') if index else None
+by = next((a for a in on if a[0] != last), on[0]); d['by'] = by[0]
 if d.get('move'):
-    who = len(index) % 2
+    who = int(by[0] == 'Dr Ayden Emir') if len(on) > 1 else len(index) % 2
     for l in ('en', 'zh'):
         name = ('Dr Disney', 'Dr Ayden')[who]
         alt = 'Animation: a cartoon of %s who %s' % (name, MOVES[d['move']][0]) if l == 'en' else '动画：卡通版 %s %s' % (name, MOVES[d['move']][1])
         img = '<img src="https://cdn.jsdelivr.net/gh/macquarie688/macquarie-site@%s/a/%s%s.svg" alt="%s" width="600" height="400" loading="lazy" style="display: block; width: 100%%; max-width: 520px; height: auto; margin: 8px auto 24px">' % (ART, d['move'], ('', '-b')[who], alt)
         parts = d[l]['body'].split('</h2>'); parts[d['at'] - 1] += '</h2>' + img
         d[l]['body'] = '</h2>'.join(parts[:d['at']]) + '</h2>'.join(parts[d['at']:])
+for l, t in (('en', 'Prepared by <strong>%s</strong>, chiropractor'), ('zh', '本文由脊椎治疗师 <strong>%s</strong> 准备')):
+    d[l]['body'] = ('<p style="display: flex; align-items: center; gap: 12px; font-size: 16px"><img src="https://cdn.jsdelivr.net/gh/macquarie688/macquarie-site@%s/p/%s.webp" alt="" width="52" height="52" style="flex: none; width: 52px; height: 52px; border-radius: 50%%; object-fit: cover; object-position: 50%% 15%%"><span>%s</span></p>' % (ART, by[1], t % by[0])) + d[l]['body']
 json.dump(d, open(os.path.join(ROOT, 'posts', d['slug'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 index.insert(0, {'slug': d['slug'], 'date': today, 'cat': d['cat'], 'pic': d['pic'], **{l: {k: d[l][k] for k in ('title', 'lead', 'mins')} for l in ('en', 'zh')}})
 json.dump(index, open(IDX, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -55,6 +55,8 @@ The heads on the animated home page and in `a/*.svg` are illustrations traced fr
 
 Every post opens with a moving joint (`pic`) and has a second animation inside the article: one of our videos, or a cartoon doctor (`move`, `at`). `tools/add_post.py` refuses a post without one.
 
+Every new post also shows who prepared it, with a photo (`AUTHORS` in `tools/add_post.py`). Dr Ayden Emir is switched off there until he has agreed.
+
 ## The owner's blog ideas (queue)
 
 Dr Disney Seow sends blog ideas. Finished drafts wait in `queue/` as `NN-slug.json`, ideas not written yet are listed in `queue/ideas.md`. The daily post uses the queue first, one a day: `python3 tools/add_post.py --next` checks the first draft, posts it and takes it off the queue. A queued draft may hold our own videos from `a/`, pinned to a commit.
