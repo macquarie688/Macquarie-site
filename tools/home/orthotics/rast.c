@@ -119,6 +119,7 @@ static void mat(const Px*p,F*c,F*bh,F*ro,F*sp,F*skin,F*hair){F a=p->r[0],b=p->r[
  case 7:{F n=vn(a*.9f,b*.9f,z*.9f),n2=vn(a*.06f,b*.06f,z*.06f);lin(158,160,163,c);for(int i=0;i<3;i++)c[i]*=1+.05f*n+.05f*n2;if(p->t>.5f){F bs=p->t-1;F w=1-ss(bs-1.f,bs+1.f,b);lin(62,108,196,c);for(int i=0;i<3;i++)c[i]*=1+.07f*n+.05f*n2;mix3(c,232,234,236,w);h=.22f*n-1.2f*(1-ss(0,1.6f,fabsf(b-bs)));*ro=.55f;*sp=.04f;break;}h=.22f*n;*ro=.55f;*sp=.04f;break;}
  case 8:case 12:{F f=fbm(a*.07f,b*.07f,z*.07f,4),n=vn(a*.45f,b*.45f,z*.45f);lin(222,208,180,c);for(int i=0;i<3;i++)c[i]*=1+.22f*f+.07f*n;c[2]*=1+.12f*f;h=.45f*f+.10f*n;*ro=.40f;*sp=.05f;break;}
  case 9:{lin(98,176,220,c);F f=vn(a*.2f,b*.2f,z*.2f);for(int i=0;i<3;i++)c[i]*=1+.08f*f;*ro=.35f;*sp=.05f;break;}
+ case 13:{F f=vn(a*.12f,b*.12f,z*.12f),q=1.15f;F s1=sinf((a+b*1.05f)*q),s2=sinf((a-b*1.05f)*q);F ln=ss(.72f,1.f,s1)+.75f*ss(.78f,1.f,s2);F fine=vn(a*2.2f,b*.5f,z);lin(168,196,204,c);for(int i=0;i<3;i++)c[i]*=1+.10f*f+.06f*fine;mix3(c,238,240,234,.55f*mn(ln,1.f));h=.35f*ln+.08f*fine;*ro=.33f;*sp=.05f;break;}
  case 10:{F n=vn(a*1.6f,b*1.6f,z*1.6f);lin(214,209,200,c);for(int i=0;i<3;i++)c[i]*=1+.035f*n;F rx=ss(110,185,fabsf(a-1510));h=.05f*n+rx*7.f*fbm(a*.006f,b*.035f,z*.035f,2)+2.2f*fbm(a*.010f+5,b*.012f,z*.010f,2);*ro=.85f;break;}
  default:lin(128,128,128,c);}
  *bh=h;}
@@ -148,7 +149,7 @@ void shade(const Px*g,int W,int H,F u,const F*oc,const F*Ld,const F*Lc,const F*a
    for(int k=0;k<3;k++){e[k]+=C[k]*df*s0;s[k]+=C[k]*spc*s0*mixf(ao,1,.4f);}}
   /* edge light for cloth and skin */ F fr=powf(1-mx(n[2],0),3.2f)*ao*(.35f+.65f*up);F fs=(p->m==1?.055f:p->m==2?.05f:sk>.5f?.10f:hr>.5f?.03f:.05f);for(int k=0;k<3;k++)s[k]+=fr*fs*amb[k]*1.6f;
   done:;
-  if((p->m==8||p->m==9)&&tint&&p->t>.001f){F lum=.35f+.95f*cl(A[3*i+1]*1.3f);F b=p->t*tk;for(int k=0;k<3;k++){F wt=p->m==9?.30f:0;A[3*i+k]=mixf(A[3*i+k],mixf(tint[k]*.80f,1,wt*.55f)*lum,b);s[k]+=tint[k]*.03f*b;}}
+  if((p->m==8||p->m==9||p->m==13)&&tint&&p->t>.001f){F lum=.35f+.95f*cl(A[3*i+1]*1.3f);F b=p->t*tk;for(int k=0;k<3;k++){F wt=p->m==9?.30f:0;A[3*i+k]=mixf(A[3*i+k],mixf(tint[k]*.80f,1,wt*.55f)*lum,b);s[k]+=tint[k]*.03f*b;}}
   for(int k=0;k<3;k++){E[3*i+k]=e[k];S[3*i+k]=s[k];}}
  free(hb);free(rb);}
 
