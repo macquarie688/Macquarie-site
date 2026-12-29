@@ -51,6 +51,10 @@ The heads on the animated home page and in `a/*.svg` are illustrations traced fr
 
 `a/o-neck-back-*.mp4`, `a/o-lumbar-*.mp4` and `a/o-thoracic-*.mp4` come in `en`, `zh`, `ms` and `ta`. They play in Tradition x Technology on every home page and in the blog post on spinal orthotics. `tools/home/orthovideos.py` put them on the pages; the links are pinned to a commit, so after replacing a video update the commit in `m/*.json`, `mcsite.js` and the post. `tools/home/orthotics/` holds the scripts that draw them (`sim.py`, then `film.py`, then `words.py`).
 
+## Animation in every blog post (owner's rule, 29 Dec 2026)
+
+Every post opens with a moving joint (`pic`) and has a second animation inside the article: one of our videos, or a cartoon doctor (`move`, `at`). `tools/add_post.py` refuses a post without one.
+
 ## The owner's blog ideas (queue)
 
 Dr Disney Seow sends blog ideas. Finished drafts wait in `queue/` as `NN-slug.json`, ideas not written yet are listed in `queue/ideas.md`. The daily post uses the queue first, one a day: `python3 tools/add_post.py --next` checks the first draft, posts it and takes it off the queue. A queued draft may hold our own videos from `a/`, pinned to a commit.

@@ -11,6 +11,7 @@ queue/ holds finished drafts from the owner's ideas, posted one a day in file na
 
 draft.json:
 {"slug": "short-english-slug", "cat": "n|p|l", "pic": "one name from the list below",
+ "move": "one name from the second list", "at": 3,
  "en": {"title": "", "lead": "", "body": "<h2>..</h2><p>..</p><ul><li>..</li></ul>"},
  "zh": {"title": "", "lead": "", "body": "same structure, Simplified Chinese"}}
 cat: n = new to chiropractic, p = pain and conditions, l = living well.
@@ -23,6 +24,14 @@ topic, and write the post so it matches. Not one used in the last 6 posts.
   j-elbow (tennis or golf elbow, carrying)       j-wrist (typing, phone thumb, gym)
   j-hip (hip, long sitting, walking, ageing)     j-knee (knee, stairs, running)
   j-ankle (ankle, sprains, footwear)             j-heel (heel pain, plantar fascia, standing all day)
+
+Second animation, inside the article (the owner's rule since 29 Dec 2026: every post needs
+one). "move" is a cartoon doctor doing something from the reader's day. "at" is the number
+of the heading it sits under, 2 or later: choose the section that talks about it. The tool
+adds the picture itself and swaps between Dr Disney and Dr Ayden. Not one used in the last 4 posts.
+  desk (sitting, slouching)  phone (looking down, neck)  drive  lift (bending the knees to lift)
+  backpack (walking with a bag)  run  gym  badminton  sleep  stretch (side stretch)  jump (happy, moving freely)
+A draft whose body already holds one of our own videos needs no "move".
 """
 import sys, re, json, os, difflib, datetime, glob
 from zoneinfo import ZoneInfo
@@ -44,6 +53,7 @@ if '--next' in sys.argv:
     SRC = QD[0]
 else: SRC = sys.argv[1]
 queued = os.path.dirname(os.path.abspath(SRC)) == os.path.join(ROOT, 'queue')
+ART = '3d93d0bb3b05f88215bd5fa37f90954c86dde5f0'  # commit that holds the cartoons
 VID = re.compile(r'<video src="https://cdn\.jsdelivr\.net/gh/macquarie688/macquarie-site@[0-9a-f]{40}/a/[\w.-]+\.mp4" [^<>]*></video>')
 d = json.load(open(SRC, encoding='utf-8'))
 today = datetime.datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat()
@@ -57,6 +67,19 @@ PICS = ('j-facet', 'j-disc', 'j-neck', 'j-shoulder', 'j-elbow', 'j-wrist', 'j-hi
 need(d.get('pic') in PICS, 'pic must be one of ' + ', '.join(PICS))
 need(queued or d.get('pic') not in [p['pic'] for p in index[:6]], 'that animation was used in the last 6 posts, pick another')
 need('--check' in sys.argv or not any(p['date'] == today for p in index), "today's post is already up")
+MOVES = {  # what each cartoon shows, for people who can't see it
+ 'desk': ('sits at a desk, slouches, and the lower back glows red', '坐在书桌前，弯腰驼背时下背泛红'), 'phone': ('bends the neck down to a phone and the neck glows red', '低头看手机，颈部泛红'),
+ 'drive': ('drives a red car', '开着一辆红色的车'), 'lift': ('bends the knees to lift a box', '弯曲膝盖，把箱子搬起来'), 'backpack': ('walks with a backpack', '背着背包走路'),
+ 'run': ('goes for a run in the sun', '在阳光下跑步'), 'gym': ('lifts a dumbbell', '举哑铃'), 'badminton': ('hits a shuttlecock', '打羽毛球'),
+ 'sleep': ('sleeps on a pillow at night', '晚上枕着枕头睡觉'), 'stretch': ('stretches to one side on a mat', '站在垫子上做侧身伸展'), 'jump': ('jumps for joy', '开心地跳起来')}
+used = [json.load(open(os.path.join(ROOT, 'posts', p['slug'] + '.json'), encoding='utf-8')).get('move') for p in index[:4]]
+has_video = all(VID.search(d[l]['body']) for l in ('en', 'zh')) and queued
+if d.get('move') or not has_video:
+    need(d.get('move') in MOVES, 'move is required (an animation inside the article), one of ' + ', '.join(MOVES))
+    need(queued or d.get('move') not in used, 'that move was used in the last 4 posts, pick another')
+    need(isinstance(d.get('at'), int) and 2 <= d['at'] <= min(d[l]['body'].count('<h2>') for l in ('en', 'zh')), 'at: the number of the heading the animation sits under, 2 or later')
+if not queued:
+    for l in ('en', 'zh'): need(d[l]['body'].count('<li>') >= 3, l + ': give the reader a list of at least 3 things to try')
 BAN = {'en': r"\bguarantee|100%|\bcures?\b|\bcured\b|\bpermanent|\bmiracle|\bbest chiropract|#1|\bno\.? ?1\b|\brisk[- ]free\b|\bpainless\b|\u2014|\bpatient (?:told|said)\b|\bstudies (?:show|prove)\b",
        'zh': r'根治|治愈|保证|百分之百|100%|永久|奇迹|第一名|最好的脊椎|零风险|无风险'}
 for l in ('en', 'zh'):
@@ -84,6 +107,14 @@ if bad:
 if '--check' in sys.argv:
     print('OK'); sys.exit()
 d['date'] = today
+if d.get('move'):
+    who = len(index) % 2
+    for l in ('en', 'zh'):
+        name = ('Dr Disney', 'Dr Ayden')[who]
+        alt = 'Animation: a cartoon of %s who %s' % (name, MOVES[d['move']][0]) if l == 'en' else '动画：卡通版 %s %s' % (name, MOVES[d['move']][1])
+        img = '<img src="https://cdn.jsdelivr.net/gh/macquarie688/macquarie-site@%s/a/%s%s.svg" alt="%s" width="600" height="400" loading="lazy" style="display: block; width: 100%%; max-width: 520px; height: auto; margin: 8px auto 24px">' % (ART, d['move'], ('', '-b')[who], alt)
+        parts = d[l]['body'].split('</h2>'); parts[d['at'] - 1] += '</h2>' + img
+        d[l]['body'] = '</h2>'.join(parts[:d['at']]) + '</h2>'.join(parts[d['at']:])
 json.dump(d, open(os.path.join(ROOT, 'posts', d['slug'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 index.insert(0, {'slug': d['slug'], 'date': today, 'cat': d['cat'], 'pic': d['pic'], **{l: {k: d[l][k] for k in ('title', 'lead', 'mins')} for l in ('en', 'zh')}})
 json.dump(index, open(IDX, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
