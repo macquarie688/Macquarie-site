@@ -57,13 +57,14 @@ CSS='''.sx{--k:.4;display:grid;grid-template-columns:176px minmax(0,1fr);gap:0 1
 .sx-d ul{margin:0;padding:0;list-style:none;min-height:var(--u,88px)}.sx-d li{position:relative;padding:3px 0 3px 22px;font-size:16.5px;line-height:1.4}.sx-d li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:9px;border-radius:50%;background:#ff6a52}
 .sx-k{display:flex;flex-wrap:wrap;gap:8px}.sx-k button{min-height:44px;padding:0 13px;border:1px solid #a4677a;border-radius:4px;background:transparent;color:#fff;font-family:inherit;font-size:15px;line-height:1.2;font-weight:500;cursor:pointer}.sx-k button[aria-pressed=true]{background:#fff;border-color:#fff;color:#571024}
 .sx-oh{margin:14px 0 6px;font-size:16.5px;line-height:1.35;font-weight:600}
-.sx-og{display:flex;align-items:flex-start;min-height:92px}.sx-og>p{margin:0;font-size:16.5px;line-height:1.4;color:#f3dfe3}
-.sx-og div{flex:0 0 20%;min-width:0;text-align:center;font-size:12.5px;line-height:1.2;color:#f3dfe3;animation:sxin .3s ease-out}
+.sx-og{display:flex;align-items:flex-start;min-height:var(--o,92px);overflow-wrap:normal;word-break:normal}.sx-og>p{margin:0;font-size:16.5px;line-height:1.4;color:#f3dfe3}
+.sx-og div{flex:0 1 20%;min-width:min-content;text-align:center;font-size:12.5px;line-height:1.2;color:#f3dfe3;animation:sxin .3s ease-out}
 .sx-og i{display:block;width:54px;height:54px;margin:0 auto 5px;background-size:1500% 100%}
 .sx-q{margin:12px 0 0;font-size:14px;line-height:1.45;color:#f3dfe3;min-height:41px}
-@media(max-width:384px){.sx{--k:.36;grid-template-columns:156px minmax(0,1fr)}.sx-c{font-size:52px}.sx-c.w{font-size:calc(var(--w,29px)*.8)}.sx-ar button{width:36px}.sx-og div{font-size:11.5px}}
+@media(max-width:384px){.sx{--k:.36;grid-template-columns:156px minmax(0,1fr)}.sx-c{font-size:52px}.sx-c.w{font-size:calc(var(--w,29px)*.8)}.sx-ar button{width:36px}.sx-og div{font-size:11.5px}.sx-og i{width:48px;height:48px}}
 @media(max-width:344px){.sx{--k:.32;grid-template-columns:138px minmax(0,1fr)}.sx-c{font-size:40px}.sx-c.w{font-size:calc(var(--w,29px)*.66)}.sx-ar button{width:32px}.sx-k button{padding:0 9px;font-size:14px}}
 @media(min-width:640px){.sx-k button{font-size:16px;padding:0 16px}.sx{--k:.5;grid-template-columns:230px minmax(0,1fr);gap:0 28px;margin-left:0}.sx-o{grid-row:1/3}.sx-w{height:720px}.sx-n{font-size:20px;min-height:52px}.sx-t span{left:0;font-size:13px}.sx-d{grid-column:2;padding-left:0}.sx-c{font-size:84px}.sx-c.w{font-size:var(--wd,52px)}.sx-f,.sx-fb{max-width:300px;margin:0}.sx-d ul{min-height:var(--ud,112px)}}
+@media(min-width:1000px) and (max-width:1230px){.sx-og{flex-wrap:wrap;row-gap:8px;min-height:calc(2*var(--o,92px) + 8px)}.sx-og div{flex:0 0 33.3%}}
 @media(prefers-reduced-motion:reduce){.sx-l.on,.sx-g{animation:none}.sx-sp{transition:none}}'''
 def html(L,U,book):
     i=LV.index('L5');q=L['lv'][i];ch=lambda d:f'<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="{d}"></path></svg>'
