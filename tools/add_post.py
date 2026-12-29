@@ -56,8 +56,8 @@ if '--next' in sys.argv:
 else: SRC = sys.argv[1]
 queued = os.path.dirname(os.path.abspath(SRC)) == os.path.join(ROOT, 'queue')
 ART = '3d93d0bb3b05f88215bd5fa37f90954c86dde5f0'  # commit that holds the cartoons
-# Dr Ayden Emir's name goes on posts only after he has agreed: then set his last value to True.
-AUTHORS = [('Dr Disney Seow', '475e94963576d3821c5a1a9c4b74ecdb', True), ('Dr Ayden Emir', '00a1eff9d0cabfaaf52a1c931b2b84ed', False)]
+# They take turns. Dr Disney confirmed on 29 Dec 2026 that Dr Ayden agreed. Set the last value to False to leave one out.
+AUTHORS = [('Dr Disney Seow', '475e94963576d3821c5a1a9c4b74ecdb', True), ('Dr Ayden Emir', '00a1eff9d0cabfaaf52a1c931b2b84ed', True)]
 VID = re.compile(r'<video src="https://cdn\.jsdelivr\.net/gh/macquarie688/macquarie-site@[0-9a-f]{40}/a/[\w.-]+\.mp4" [^<>]*></video>')
 d = json.load(open(SRC, encoding='utf-8'))
 today = datetime.datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat()

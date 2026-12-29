@@ -55,7 +55,7 @@ The heads on the animated home page and in `a/*.svg` are illustrations traced fr
 
 Every post opens with a moving joint (`pic`) and has a second animation inside the article: one of our videos, or a cartoon doctor (`move`, `at`). `tools/add_post.py` refuses a post without one.
 
-Every new post also shows who prepared it, with a photo (`AUTHORS` in `tools/add_post.py`). Dr Ayden Emir is switched off there until he has agreed.
+Every new post also shows who prepared it, with a photo (`AUTHORS` in `tools/add_post.py`). Dr Disney and Dr Ayden take turns (both agreed, 29 Dec 2026).
 
 ## The owner's blog ideas (queue)
 
