@@ -1,5 +1,21 @@
 [
  {
+  "slug": "heel-pain-first-steps-morning",
+  "date": "2026-12-29",
+  "cat": "p",
+  "pic": "j-heel",
+  "en": {
+   "title": "Why do my heels hurt when I get out of bed?",
+   "lead": "The alarm rings, your foot touches the floor, and ouch. By the time you reach the kitchen it has eased. Here is what your heel may be telling you.",
+   "mins": 2
+  },
+  "zh": {
+   "title": "早上一下床脚跟就痛，是怎么回事？",
+   "lead": "闹钟响了，脚一碰地，哎哟！可是走到厨房时，又好像没那么痛了。脚跟想告诉您什么呢？",
+   "mins": 2
+  }
+ },
+ {
   "slug": "spinal-orthotics-neck-back-scoliosis",
   "date": "2026-12-28",
   "cat": "p",
