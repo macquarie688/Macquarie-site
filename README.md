@@ -54,3 +54,7 @@ The heads on the animated home page and in `a/*.svg` are illustrations traced fr
 ## The owner's blog ideas (queue)
 
 Dr Disney Seow sends blog ideas. Finished drafts wait in `queue/` as `NN-slug.json`, ideas not written yet are listed in `queue/ideas.md`. The daily post uses the queue first, one a day: `python3 tools/add_post.py --next` checks the first draft, posts it and takes it off the queue. A queued draft may hold our own videos from `a/`, pinned to a commit.
+
+## Scrollable spine on the classic home pages (29 Dec 2026)
+
+The maroon section at the top of the classic home page has a 3D spine that visitors scroll or tap, from C1 to the tailbone (27 levels). Each level shows three symptoms, a body map and the organs its nerves connect to, in four languages. Wording lives in `tools/home/spinemap/sx.py` (English, body map, code) and `sxl.py` (Chinese, Malay, Tamil). After changing wording: `python3 tools/home/spinemap/golive.py 082e5287e486f3cd5012d77f744db691c3a7ad3b --again` rewrites `mcsite.js` and `m/ms-classic.json`, `m/ta-classic.json`. The pictures are `a/spine/*.webp`, linked to that commit. `spine.py`, `make.py`, `body.py` and `organs.py` draw them. Keep the line that says to see a doctor for organ problems.
