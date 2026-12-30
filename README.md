@@ -61,10 +61,6 @@ Every new post also shows who prepared it, with a photo (`AUTHORS` in `tools/add
 
 Dr Disney Seow sends blog ideas. Finished drafts wait in `queue/` as `NN-slug.json`, ideas not written yet are listed in `queue/ideas.md`. The daily post uses the queue first, one a day: `python3 tools/add_post.py --next` checks the first draft, posts it and takes it off the queue. A queued draft may hold our own videos from `a/`, pinned to a commit.
 
-## After-hours WhatsApp (30 Dec 2026)
-
-When all three clinics have finished for the day, and on public holidays, WhatsApp buttons go to 9692 9994 (WhatsApp Business). See `LATE`, `OPEN` and `HOL` in `mcsite.js`; change them together with the clinic hours.
-
 ## Exercise cartoons (30 Dec 2026)
 
 `tools/home/exercises.py` (desk) and `exercises2.py` (neck, lower back) draw `a/ex-*.svg`: a man (`ex-NAME.svg`) and a woman (`ex-NAME-b.svg`). The owner asked for models here, not the doctors' faces.
