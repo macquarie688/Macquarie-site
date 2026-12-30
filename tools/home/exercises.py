@@ -3,20 +3,47 @@ python3 tools/home/exercises.py OUTDIR   writes ex-chin, ex-blades, ex-twist, ex
 The owner asked on 30 Dec 2026 for models here, not the doctors' faces."""
 import sys,os,io,contextlib
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D)
-with contextlib.redirect_stdout(io.StringIO()): exec(open('/home/claude/m/anim.py').read())
+def _slim(t):   # leaner arms and legs than the doctors' cartoons
+    for a,b in(('ln(l1,28,INK)+ln(l1,20,SHIRT),ln(l2-9,28,INK)+ln(l2-9,20,SHIRT)','ln(l1,24.5,INK)+ln(l1,17,SHIRT),ln(l2-9,23,INK)+ln(l2-9,15.5,SHIRT)'),('re=ln(l1,20,SHIRT)','re=ln(l1,17,SHIRT)'),
+      ('ln(l1,32,INK)+ln(l1,24,PANT),ln(l2-6,29,INK)+ln(l2-6,21,PANT);re=ln(l1,24,PANT)','ln(l1,28.5,INK)+ln(l1,21,PANT),ln(l2-6,24.5,INK)+ln(l2-6,17,PANT);re=ln(l1,21,PANT)'),("P('M-14 -6H14V5H-14Z',SHIRT,w=4)+P('M-11 -.500H11'","P('M-11.500 -6H11.500V5H-11.500Z',SHIRT,w=3.8)+P('M-9 -.500H9'")):
+        assert t.count(a)==1,a;t=t.replace(a,b)
+    return t
+with contextlib.redirect_stdout(io.StringIO()): exec(_slim(open('/home/claude/m/anim.py').read()))
+def trunk(i):
+    if i<5: return 5+.5*i,21+.75*i,SHIRT
+    if i<17: k=(i-5)/11;return 8+1.6*math.sin(math.pi*k)-5*k,24.7+1.4*math.sin(math.pi*min(1,k*1.15))-4.6*k*k,SHIRT
+    return 3+.3*(i-17),10.5,BSD
+HIPS=f'<path class="pf" d="M-28 -23L21.500 -17L22.500 0A23 23 0 0 1 -4 22A26 26 0 0 1 -29 0Z" fill="{PANT}" stroke="{INK}" stroke-width="4.200" stroke-linejoin="round"/>'
+BELT=P('M-27 -14L19 -8',s='#4b434a',w=1.800)
 import cari
-MODEL=[dict(skin='#edbd98',line='#b97a58',hair='#33231f',shirt='#a9d3ec'),dict(skin='#f7d2b4',line='#c98a68',hair='#5a3524',shirt='#f6b3a6')]
+MODEL=[dict(skin='#f0c4a0',sh='#dba27c',line='#a9694a',hair='#2c1d1b',hi='#5b4038',iris='#4a2c1c',lip='#c97a68',shirt='#2f6f9f'),
+       dict(skin='#fbdcc4',sh='#eeb898',line='#b97a62',hair='#4b2a20',hi='#8a5843',iris='#5b3622',lip='#d9596a',shirt='#e8798a')]
 def mhead(w):
     """a made-up person: chin at 0,0, looking a little to the left like the doctors' heads"""
-    m=MODEL[w];q=lambda d,s=INK,k=3.4:P(d,s=s,w=k)
-    back=f'<circle cx="31" cy="-88" r="15" fill="{m["hair"]}" stroke="{INK}" stroke-width="4"/>' if w else ''
-    hair=('M-30 -46C-38 -82 -20 -102 6 -101C32 -100 42 -78 36 -46L30 -40C31 -56 28 -64 20 -73C8 -66 -8 -64 -18 -68C-25 -62 -28 -56 -30 -46Z' if w else 'M-30 -54C-36 -80 -24 -98 -4 -99C4 -105 26 -100 33 -86C38 -76 36 -62 33 -48L28 -52C29 -62 26 -68 21 -73C8 -78 -8 -70 -23 -74C-28 -68 -29 -62 -30 -54Z')
-    return (back+P('M29 -52C38 -57 43 -48 39 -39C36 -32 31 -31 28 -33Z',m['skin'],w=4)
-     +P('M-28 -60C-31 -40 -28 -20 -16 -7C-9 1 3 2 11 -4C24 -13 31 -30 32 -52C33 -82 18 -90 0 -90C-18 -90 -26 -80 -28 -60Z',m['skin'],w=4)
-     +'<ellipse cx="-19" cy="-25" rx="6" ry="4" fill="#ff8f80" opacity=".45"/><ellipse cx="17" cy="-26" rx="7" ry="4.500" fill="#ff8f80" opacity=".45"/>'
-     +f'<g class="blink"><ellipse cx="-15" cy="-41" rx="3.600" ry="5" fill="{INK}"/><ellipse cx="9" cy="-41" rx="3.800" ry="5" fill="{INK}"/><circle cx="-16.200" cy="-43" r="1.300" fill="#fff"/><circle cx="7.800" cy="-43" r="1.300" fill="#fff"/>'+(q('M-19 -44l-4 -3M13.500 -44l4 -3',k=2.6) if w else '')+'</g>'
-     +q('M-21 -54Q-15 -58 -9 -54M3 -54Q10 -59 17 -54',m['hair'],3.6)+q('M-6 -38C-10 -31 -11 -28 -5 -28',m['line'],2.8)+P('M-13 -20Q-3 -17 9 -21Q6 -9 -3 -9Q-11 -10 -13 -20Z','#fff',w=3)
-     +P(hair,m['hair'],w=4))
+    m=MODEL[w];q=lambda d,s=INK,k=3.4:P(d,s=s,w=k);f=lambda d,c,o=1:f'<path d="{d}" fill="{c}"'+(f' opacity="{o}"' if o!=1 else '')+'/>'
+    if w:
+        back=P('M20 -96C44 -108 64 -90 60 -62C58 -44 66 -30 74 -22C56 -16 40 -26 38 -46C37 -62 36 -74 22 -80Z',m['hair'],w=4)+q('M36 -92C50 -88 53 -72 50 -56C49 -44 53 -34 58 -28',m['hi'],2.6)
+        face='M-27 -58C-29 -40 -25 -23 -15 -10C-10 -3 -5 0 -1 0C5 0 12 -6 18 -13C27 -25 31 -40 31 -56C31 -82 17 -91 1 -91C-17 -91 -26 -80 -27 -58Z'
+        hair='M-29 -42C-39 -80 -24 -106 4 -106C34 -106 44 -80 37 -46C36 -36 33 -30 30 -26C33 -44 30 -62 17 -80C8 -70 -10 -63 -21 -66C-26 -60 -28 -52 -29 -42Z'
+        shine=q('M-22 -78C-16 -92 0 -98 14 -95M22 -90C32 -82 35 -68 33 -54M-14 -75C-4 -78 6 -84 12 -90',m['hi'],2.4)
+    else:
+        back='';face='M-28 -58C-30 -44 -29 -30 -25 -20C-22 -11 -13 -2 -5 0C2 1 10 -3 17 -10C26 -19 31 -36 32 -54C33 -82 18 -92 0 -92C-20 -92 -28 -80 -28 -58Z'
+        hair='M-29 -54C-33 -64 -34 -74 -30 -82C-40 -100 -20 -114 0 -109C8 -116 30 -110 36 -92C40 -78 37 -62 33 -46L29 -46C30 -56 29 -64 25 -73C10 -68 -8 -71 -20 -81C-25 -74 -28 -64 -29 -54Z'
+        shine=q('M-22 -88C-20 -100 -6 -104 4 -99M0 -86C10 -84 20 -86 28 -94M10 -104C20 -104 29 -97 31 -86',m['hi'],2.4)
+    y=-43;L,R=(-14.5,6.6),(10,7.2);eyes=''
+    for x,r in(L,R):
+        h=10.5 if w else 7.5
+        eyes+=(f(f'M{x-r} {y+1.5}Q{x-1} {y-h-1.5} {x+r} {y}Q{x+1} {y+(8.5 if w else 6.5)} {x-r} {y+1.5}Z','#fff')+f'<ellipse cx="{x-.6}" cy="{y-(.6 if w else .2)}" rx="{4.3 if w else 3.8}" ry="{5 if w else 4.2}" fill="{m["iris"]}"/><circle cx="{x-.6}" cy="{y}" r="2.200" fill="#170d0b"/><circle cx="{x-2}" cy="{y-2}" r="1.500" fill="#fff"/>'
+              +q(f'M{x-r-.5} {y+1.6}Q{x-1} {y-h-2} {x+r+.5} {y-.4}','#1d1210',2.3 if w else 2.2))
+    if w: eyes+=q(f'M{L[0]-L[1]-.3} {y+.8}l-3 -2.200M{R[0]+R[1]+.3} {y-.6}l3.600 -2.600','#1d1210',2)
+    br=(f('M-23 -56.500C-18 -61 -11 -61.500 -6.500 -59L-7 -57.200C-12 -59.300 -18 -58.800 -23 -56.500Z',m['hair'])+f('M3 -59C9 -63 17 -62.500 22 -57.500C16 -60.300 9 -60.500 3.500 -57.200Z',m['hair'])) if w else (f('M-24 -53C-19 -59.500 -11 -59.500 -6 -56L-7 -52.500C-12 -55 -18 -55 -24 -53Z',m['hair'])+f('M2 -56C8 -61 17 -60.500 23 -54C16 -56.500 9 -56.500 3 -52.500Z',m['hair']))
+    nose=q('M-7 -31C-8.500 -28.500 -7 -26.500 -3 -27.500',m['line'],1.9) if w else q('M-5 -38C-6.500 -33 -9 -30 -8.500 -28C-7 -25.800 -3.500 -26 -1.500 -27.500',m['line'],2)
+    mouth=(f('M-13 -18.500C-9 -20 -6 -20 -3 -19C1 -20.200 5 -20.400 10 -20C6 -9.500 -9 -8.500 -13 -18.500Z',m['lip'])+f('M-10.500 -17.700C-4 -16.700 2 -17 7.500 -18.600C4 -12.600 -7 -12 -10.500 -17.700Z','#fff')) if w else (f('M-12 -18C-6 -16.500 3 -16.700 9 -19.500C6 -10.500 -8 -9 -12 -18Z','#fff')+q('M-13 -18.500C-6 -16.700 3 -16.900 10.500 -20.500',m['line'],2.2)+q('M-9.500 -13C-6 -9.500 2 -10 5.500 -14.500',m['line'],2))
+    ck=f'<ellipse cx="-19" cy="-28" rx="5.500" ry="3.500" fill="#ff7f7a" opacity="{.42 if w else .2}"/><ellipse cx="17" cy="-29" rx="6.500" ry="3.800" fill="#ff7f7a" opacity="{.42 if w else .2}"/>'
+    side=f('M31 -58C31 -40 27 -24 18 -13C12 -6 5 -1 0 -1C12 -12 20 -30 22 -54Z',m['sh'],.45)
+    top_=f('M-26 -64C-18 -58 6 -60 17 -73C24 -68 28 -62 30 -54L30 -76L10 -90L-20 -86Z',m['sh'],.45)
+    ear=P('M29 -50C37 -56 43 -48 39 -38C36 -31 31 -29 28 -32Z',m['skin'],w=3.6)+q('M33 -46C37 -46 37 -40 34 -37',m['line'],1.8)+('<circle cx="34" cy="-29" r="2.400" fill="#ffd36b" stroke="#a9742a" stroke-width="1"/>' if w else '')
+    return back+ear+f(face,m['skin'])+side+top_+P(face,w=3.6)+ck+f'<g class="blink">{eyes}</g>'+br+nose+mouth+P(hair,m['hair'],w=3.6)+shine
 sk=lambda h=0:f'<g transform="rotate({h})">'+skull('smile')+'</g>'   # scene() leaves out the first pose's head angle
 GR='#2f8f6b'
 def arrow(d,head,cls='ar'):
@@ -66,7 +93,7 @@ X['hip']=(zoom(1.04,276,190,FL+sh(272,356,170)+f'<path d="M424 222H640M440 222V3
 X['slouch']=SC['desk']   # the sitting-badly cartoon, with a model
 def build(k,w):
     b,c=X[k];b=one(b,0);h=cari.head(0,'smile','');assert h in b;m=MODEL[w]
-    b=b.replace(h,mhead(w)).replace(SHIRT,m['shirt']).replace(BSK,m['skin']).replace(BSD,m['skin']).replace(cari.SHADE,'#0000001a').replace('#d6cad4','#ffffff66').replace('#cfc3cf','#ffffff88').replace('#b9a9b4','#ffffff')
+    b=b.replace(h,mhead(w)).replace('V186L-37 200V223H37V200L39 186V','V180L-33 203V223H33V203L39 180V').replace('M-38 225L-41 328H-5L-1 270H1L5 328H41L38 225Z','M-34 225L-37 328H-6L-1 270H1L6 328H37L34 225Z').replace('M-38 221H38V230H-38Z','M-34 221H34V230H-34Z').replace('M-35 229.500H35','M-31 229.500H31').replace(SHIRT,m['shirt']).replace(BSK,m['skin']).replace(BSD,m['skin']).replace(cari.SHADE,'#0000001a').replace('#d6cad4','#ffffff66').replace('#cfc3cf','#ffffff88').replace('#b9a9b4','#ffffff')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>{COM}{fix(c)}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{b}</svg>'
 if __name__=='__main__':
     o=sys.argv[1];os.makedirs(o,exist_ok=True)
