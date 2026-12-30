@@ -33,7 +33,7 @@ adds the picture itself and swaps between Dr Disney and Dr Ayden. Not one used i
   backpack (walking with a bag)  run  gym  badminton  sleep  stretch (side stretch)  jump (happy, moving freely)
 Every post also gets a line with a photo: who prepared it (owner's rule). The tool adds it from
 AUTHORS and takes turns; don't write one yourself.
-A draft whose body already holds one of our own videos needs no "move".
+A queued draft whose body already holds one of our own videos or exercise cartoons needs no "move".
 """
 import sys, re, json, os, difflib, datetime, glob
 from zoneinfo import ZoneInfo
@@ -78,7 +78,7 @@ MOVES = {  # what each cartoon shows, for people who can't see it
  'run': ('goes for a run in the sun', '在阳光下跑步'), 'gym': ('lifts a dumbbell', '举哑铃'), 'badminton': ('hits a shuttlecock', '打羽毛球'),
  'sleep': ('sleeps on a pillow at night', '晚上枕着枕头睡觉'), 'stretch': ('stretches to one side on a mat', '站在垫子上做侧身伸展'), 'jump': ('jumps for joy', '开心地跳起来')}
 used = [json.load(open(os.path.join(ROOT, 'posts', p['slug'] + '.json'), encoding='utf-8')).get('move') for p in index[:4]]
-has_video = all(VID.search(d[l]['body']) for l in ('en', 'zh')) and queued
+has_video = all(VID.search(d[l]['body']) or PIC.search(d[l]['body']) for l in ('en', 'zh')) and queued
 if d.get('move') or not has_video:
     need(d.get('move') in MOVES, 'move is required (an animation inside the article), one of ' + ', '.join(MOVES))
     need(queued or d.get('move') not in used, 'that move was used in the last 4 posts, pick another')

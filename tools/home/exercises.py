@@ -1,9 +1,22 @@
 """The five hourly desk moves as cartoons (blog post two-minute-hourly-desk-reset).
-python3 tools/home/exercises.py OUTDIR   writes ex-chin, ex-blades, ex-twist, ex-sitstand, ex-hip (.svg Dr Disney, -b.svg Dr Ayden)"""
+python3 tools/home/exercises.py OUTDIR   writes ex-chin, ex-blades, ex-twist, ex-sitstand, ex-hip (.svg the man, -b.svg the woman)
+The owner asked on 30 Dec 2026 for models here, not the doctors' faces."""
 import sys,os,io,contextlib
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D)
 with contextlib.redirect_stdout(io.StringIO()): exec(open('/home/claude/m/anim.py').read())
-import swapfaces as W
+import cari
+MODEL=[dict(skin='#edbd98',line='#b97a58',hair='#33231f',shirt='#a9d3ec'),dict(skin='#f7d2b4',line='#c98a68',hair='#5a3524',shirt='#f6b3a6')]
+def mhead(w):
+    """a made-up person: chin at 0,0, looking a little to the left like the doctors' heads"""
+    m=MODEL[w];q=lambda d,s=INK,k=3.4:P(d,s=s,w=k)
+    back=f'<circle cx="31" cy="-88" r="15" fill="{m["hair"]}" stroke="{INK}" stroke-width="4"/>' if w else ''
+    hair=('M-30 -46C-38 -82 -20 -102 6 -101C32 -100 42 -78 36 -46L30 -40C31 -56 28 -64 20 -73C8 -66 -8 -64 -18 -68C-25 -62 -28 -56 -30 -46Z' if w else 'M-30 -54C-36 -80 -24 -98 -4 -99C4 -105 26 -100 33 -86C38 -76 36 -62 33 -48L28 -52C29 -62 26 -68 21 -73C8 -78 -8 -70 -23 -74C-28 -68 -29 -62 -30 -54Z')
+    return (back+P('M29 -52C38 -57 43 -48 39 -39C36 -32 31 -31 28 -33Z',m['skin'],w=4)
+     +P('M-28 -60C-31 -40 -28 -20 -16 -7C-9 1 3 2 11 -4C24 -13 31 -30 32 -52C33 -82 18 -90 0 -90C-18 -90 -26 -80 -28 -60Z',m['skin'],w=4)
+     +'<ellipse cx="-19" cy="-25" rx="6" ry="4" fill="#ff8f80" opacity=".45"/><ellipse cx="17" cy="-26" rx="7" ry="4.500" fill="#ff8f80" opacity=".45"/>'
+     +f'<g class="blink"><ellipse cx="-15" cy="-41" rx="3.600" ry="5" fill="{INK}"/><ellipse cx="9" cy="-41" rx="3.800" ry="5" fill="{INK}"/><circle cx="-16.200" cy="-43" r="1.300" fill="#fff"/><circle cx="7.800" cy="-43" r="1.300" fill="#fff"/>'+(q('M-19 -44l-4 -3M13.500 -44l4 -3',k=2.6) if w else '')+'</g>'
+     +q('M-21 -54Q-15 -58 -9 -54M3 -54Q10 -59 17 -54',m['hair'],3.6)+q('M-6 -38C-10 -31 -11 -28 -5 -28',m['line'],2.8)+P('M-13 -20Q-3 -17 9 -21Q6 -9 -3 -9Q-11 -10 -13 -20Z','#fff',w=3)
+     +P(hair,m['hair'],w=4))
 sk=lambda h=0:f'<g transform="rotate({h})">'+skull('smile')+'</g>'   # scene() leaves out the first pose's head angle
 GR='#2f8f6b'
 def arrow(d,head,cls='ar'):
@@ -18,13 +31,13 @@ LAP=dict(ft=(48,75),bt=(36,75),fh=(44,-16),bh=(38,-14))
 # 1 chin tuck: the head glides back level, neck long
 f0=dict(LAP,c=4.4,h=-31,t=.5);f1=dict(LAP,c=-1.7,h=12,t=-.3)
 s=scene(196,274,[('0%,22%,100%',f0),('46%,76%',f1)],5,sk(f0['h']))
-X['chin']=(zoom(1.5,246,146,seat+s[0]+desk0+arrow('M322 118H280','M295 103L280 118L295 133')),s[1]+on(5,20,78))
+X['chin']=(zoom(1.8,246,164,seat+s[0]+desk0+arrow('M312 140H276','M289 127L276 140L289 153')),s[1]+on(5,20,78))
 # 2 shoulder blades: elbows go back; the round window shows the back
 ARM=dict(ft=(48,75),bt=(36,75));b0=dict(ARM,t=1.3,c=.6,h=-8,fa=(-6,-88),ba=(-2,-88));b1=dict(ARM,t=-.7,l=-.3,c=-.4,h=4,fa=(54,-96),ba=(50,-96))
 s=scene(196,274,[('0%,18%,100%',b0),('42%,74%',b1)],5,sk(b0['h']))
-blade=lambda q:f'<g transform="scale({q},1)"><path class="arm" d="M62 -34C80 -28 84 0 82 62" fill="none" {O} style="stroke-width:30"/><path d="M62 -34C80 -28 84 0 82 62" fill="none" stroke="#fff" stroke-width="21" stroke-linecap="round"/><g class="{"sr" if q>0 else "sl_"}"><path d="M20 -26Q40 -40 52 -32Q50 -14 40 4Q32 24 24 26Q18 2 20 -26Z" fill="#ffe3a6" {O}/><path d="M22 -14L50 -26" {O} style="stroke-width:4"/></g></g>'
+blade=lambda q:f'<g transform="scale({q},1)"><path class="arm" d="M62 -34C80 -28 84 0 82 62" fill="none" {O} style="stroke-width:30"/><path d="M62 -34C80 -28 84 0 82 62" fill="none" stroke="#ffffff" stroke-width="21" stroke-linecap="round"/><g class="{"sr" if q>0 else "sl_"}"><path d="M20 -26Q40 -40 52 -32Q50 -14 40 4Q32 24 24 26Q18 2 20 -26Z" fill="#ffe3a6" {O}/><path d="M22 -14L50 -26" {O} style="stroke-width:4"/></g></g>'
 spin=''.join(f'<rect x="-6" y="{y}" width="12" height="11" rx="3" fill="#efa3b4" stroke="{INK}" stroke-width="3"/>' for y in range(-52,74,14))
-win=g(462,132,f'<clipPath id="cw"><circle r="98"/></clipPath><circle r="98" fill="#dff0ea"/><g clip-path="url(#cw)"><path d="M-20 -66V-54Q-24 -46 -60 -40L-54 100H54L60 -40Q24 -46 20 -54V-66" fill="#fff" {O}/>{blade(1)}{blade(-1)}{spin}<path d="M-26 -110H26V-70Q0 -56 -26 -70Z" fill="{HAIR}" {O}/>'+arrow('M50 48H22','M34 36L22 48L34 60')+arrow('M-50 48H-22','M-34 36L-22 48L-34 60')+f'</g><circle r="98" fill="none" {O} style="stroke-width:6"/>')
+win=g(462,132,f'<clipPath id="cw"><circle r="98"/></clipPath><circle r="98" fill="#dff0ea"/><g clip-path="url(#cw)"><path d="M-20 -66V-54Q-24 -46 -60 -40L-54 100H54L60 -40Q24 -46 20 -54V-66" fill="#ffffff" {O}/>{blade(1)}{blade(-1)}{spin}<path d="M-26 -110H26V-70Q0 -56 -26 -70Z" fill="#4a2e24" {O}/>'+arrow('M50 48H22','M34 36L22 48L34 60')+arrow('M-50 48H-22','M-34 36L-22 48L-34 60')+f'</g><circle r="98" fill="none" {O} style="stroke-width:6"/>')
 X['blades']=(zoom(1.1,256,190,seat+s[0])+win,s[1]+on(5,16,76)+'.sr,.sl_{animation:sr 5s ease-in-out infinite}@keyframes sr{0%,18%,100%{transform:translateX(9px) rotate(-7deg)}42%,74%{transform:translateX(-10px)}}')
 # 3 seated twist: legs stay, the upper body turns to face us
 def side(p):
@@ -50,12 +63,11 @@ X['sitstand']=(zoom(1,262,190,seat+s[0]+arrow('M372 262V170','M354 188L372 170L3
 h0=dict(ft=(40,80),bt=(-40,80),x=-8,fh=(12,-14),bh=(8,-14),fe=1,be=1,l=-1.4);h1=dict(ft=(40,80),bt=(-40,80),x=9,y=1,r=-4,l=1.4,h=3,fh=(28,-10),bh=(24,-10),fe=1,be=1)
 s=scene(270,269,[('0%,16%,100%',h0),('42%,76%',h1)],5,skull('smile'))
 X['hip']=(zoom(1.04,276,190,FL+sh(272,356,170)+f'<path d="M424 222H640M440 222V352" fill="none" {O} style="stroke-width:10"/>'+s[0]+f'<g class="ar"><circle cx="290" cy="284" r="17" fill="#ff8a3c" opacity=".45"/><circle cx="290" cy="284" r="9" fill="#ffb35c"/></g>'+arrow('M322 262H372','M356 246L372 262L356 278')),s[1]+on(5,14,78))
+X['slouch']=SC['desk']   # the sitting-badly cartoon, with a model
 def build(k,w):
-    b,c=X[k];s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>{COM}{fix(c)}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{one(b,w)}</svg>'
-    if w: s=s.replace(BSK,SK[1]).replace(BSD,SD[1])
-    W.used=set();W.log=[]
-    t=W.heads(s.replace('<g><path d="M-36 -74C-49','<g class="ha"><path d="M-36 -74C-49').replace('<g><path d="M-41 -76C-50','<g class="hb"><path d="M-41 -76C-50'))
-    assert t!=s;i=t.index('>')+1;return W.css(t[:i]+W.defs()+t[i:])
+    b,c=X[k];b=one(b,0);h=cari.head(0,'smile','');assert h in b;m=MODEL[w]
+    b=b.replace(h,mhead(w)).replace(SHIRT,m['shirt']).replace(BSK,m['skin']).replace(BSD,m['skin']).replace(cari.SHADE,'#0000001a').replace('#d6cad4','#ffffff66').replace('#cfc3cf','#ffffff88').replace('#b9a9b4','#ffffff')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>{COM}{fix(c)}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{b}</svg>'
 if __name__=='__main__':
     o=sys.argv[1];os.makedirs(o,exist_ok=True)
     for k in X:
