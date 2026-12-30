@@ -17,7 +17,7 @@ HIPS=f'<path class="pf" d="M-28 -23L21.500 -17L22.500 0A23 23 0 0 1 -4 22A26 26 
 BELT=P('M-27 -14L19 -8',s='#4b434a',w=1.800)
 import cari
 MODEL=[dict(skin='#f0c4a0',sh='#dba27c',line='#a9694a',hair='#2c1d1b',hi='#5b4038',iris='#4a2c1c',lip='#c97a68',shirt='#2f6f9f'),
-       dict(skin='#fbdcc4',sh='#eeb898',line='#b97a62',hair='#f0c765',hi='#c8913a',brow='#a9762f',iris='#5b3622',lip='#d9596a',shirt='#e8798a')]
+       dict(skin='#fbdcc4',sh='#eeb898',line='#b97a62',hair='#1d1a22',hi='#5d5a70',brow='#2a2228',iris='#5b3622',lip='#d9596a',shirt='#e8798a')]
 def mhead(w):
     """a made-up person: chin at 0,0, looking a little to the left like the doctors' heads"""
     m=MODEL[w];q=lambda d,s=INK,k=3.4:P(d,s=s,w=k);f=lambda d,c,o=1:f'<path d="{d}" fill="{c}"'+(f' opacity="{o}"' if o!=1 else '')+'/>'
