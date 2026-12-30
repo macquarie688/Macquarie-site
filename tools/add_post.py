@@ -7,7 +7,7 @@
   python3 tools/add_post.py --next              post the first draft waiting in queue/ (the owner's own ideas)
 
 queue/ holds finished drafts from the owner's ideas, posted one a day in file name order
-(01-..., 02-...). A queued draft may hold our own videos and may reuse any animation.
+(01-..., 02-...). A queued draft may hold our own videos and exercise cartoons (a/ex-*.svg), and may reuse any animation.
 
 draft.json:
 {"slug": "short-english-slug", "cat": "n|p|l", "pic": "one name from the list below",
@@ -59,6 +59,7 @@ ART = '3d93d0bb3b05f88215bd5fa37f90954c86dde5f0'  # commit that holds the cartoo
 # They take turns. Dr Disney confirmed on 29 Dec 2026 that Dr Ayden agreed. Set the last value to False to leave one out.
 AUTHORS = [('Dr Disney Seow', '475e94963576d3821c5a1a9c4b74ecdb', True), ('Dr Ayden Emir', '00a1eff9d0cabfaaf52a1c931b2b84ed', True)]
 VID = re.compile(r'<video src="https://cdn\.jsdelivr\.net/gh/macquarie688/macquarie-site@[0-9a-f]{40}/a/[\w.-]+\.mp4" [^<>]*></video>')
+PIC = re.compile(r'<img src="https://cdn\.jsdelivr\.net/gh/macquarie688/macquarie-site@[0-9a-f]{40}/a/ex-[\w-]+\.svg" [^<>]*>')  # exercise cartoons (tools/home/exercises.py)
 d = json.load(open(SRC, encoding='utf-8'))
 today = datetime.datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat()
 bad = []
@@ -87,7 +88,7 @@ if not queued:
 BAN = {'en': r"\bguarantee|100%|\bcures?\b|\bcured\b|\bpermanent|\bmiracle|\bbest chiropract|#1|\bno\.? ?1\b|\brisk[- ]free\b|\bpainless\b|\u2014|\bpatient (?:told|said)\b|\bstudies (?:show|prove)\b",
        'zh': r'根治|治愈|保证|百分之百|100%|永久|奇迹|第一名|最好的脊椎|零风险|无风险'}
 for l in ('en', 'zh'):
-    x = d[l]; b = VID.sub('', x['body']) if queued else x['body']; txt = re.sub(r'<[^>]+>', ' ', b)
+    x = d[l]; b = PIC.sub('', VID.sub('', x['body'])) if queued else x['body']; txt = re.sub(r'<[^>]+>', ' ', b)
     need(x['title'].strip() and x['lead'].strip(), l + ': title and lead are required')
     tags = set(re.findall(r'<(/?[a-z0-9]+)', b))
     need(tags <= {'h2', '/h2', 'p', '/p', 'ul', '/ul', 'li', '/li', 'strong', '/strong'}, l + ': only h2, p, ul, li and strong, got ' + str(tags))
