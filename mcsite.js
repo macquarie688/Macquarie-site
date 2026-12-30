@@ -99,10 +99,15 @@ draw();if(me.componentDidMount)me.componentDidMount();videos();
 W.MCREADY=1;H.classList.add('mc','mcok');
 try{newyear()}catch(e){}
 /* counts WhatsApp taps in Google Ads (goal "WhatsApp tap", observe only); the Google tag itself is loaded by Tag Manager */
-D.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null,t=Date.now();if(!a||!/^https:\/\/(api\.whatsapp\.com|wa\.me)\//.test(a.href)||t-(W.MCWA||0)<1500)return;W.MCWA=t;
+D.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null,t=Date.now();if(!a||!/^https:\/\/(api\.whatsapp\.com|wa\.me)\//.test(a.href))return;late(a);if(t-(W.MCWA||0)<1500)return;W.MCWA=t;
 var g=W.gtag;if(typeof g!=='function'){W.dataLayer=W.dataLayer||[];g=function(){W.dataLayer.push(arguments)}}
 try{g('event','conversion',{send_to:'AW-16491797851/hEc8CJr789UdENu687c9',transport_type:'beacon'})}catch(x){}},true);
 if(location.hash){var h=D.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
+/* After hours (Singapore time, all three clinics finished for the day or a public holiday) WhatsApp buttons go to the owner's own phone, as he asked on 30 Dec 2026.
+OPEN is first opening to last closing, Monday to Sunday: change it, and the holidays, together with the clinic hours. */
+var LATE='6596929994',OPEN=[[11,20],[11,20],[11,20],[11,20],[11,20],[9,18],[10,18]],HOL='2027-01-01 2027-02-06 2027-02-07 2027-02-08 2027-03-10 2027-03-26 2027-05-01 2027-05-17 2027-05-20 2027-08-09 2027-10-28 2027-12-25';
+function late(a){var d=new Date(Date.now()+288e5),h=d.getUTCHours()+d.getUTCMinutes()/60,o=OPEN[(d.getUTCDay()+6)%7],off=h<o[0]||h>=o[1]||HOL.indexOf(d.toISOString().slice(0,10))>=0,k=a.getAttribute('data-wa')||(a.href.match(/phone=(\d+)/)||[])[1];
+if(!k)return;a.setAttribute('data-wa',k);var u=a.href.replace(/phone=\d+/,'phone='+(off?LATE:k));if(u!==a.href)a.href=u}
 /* New Year 2027 fireworks: 1 January 2027 only (Singapore time), once per visit. ?fireworks=1 shows it any day. A tap closes it early. */
 function newyear(){
 var t=Date.now(),pre=q.get('fireworks')==='1',still=W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
