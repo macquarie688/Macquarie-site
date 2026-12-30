@@ -17,7 +17,7 @@ HIPS=f'<path class="pf" d="M-28 -23L21.500 -17L22.500 0A23 23 0 0 1 -4 22A26 26 
 BELT=P('M-27 -14L19 -8',s='#4b434a',w=1.800)
 import cari
 MODEL=[dict(skin='#f0c4a0',sh='#dba27c',line='#a9694a',hair='#2c1d1b',hi='#5b4038',iris='#4a2c1c',lip='#c97a68',shirt='#2f6f9f'),
-       dict(skin='#fbdcc4',sh='#eeb898',line='#b97a62',hair='#4b2a20',hi='#8a5843',iris='#5b3622',lip='#d9596a',shirt='#e8798a')]
+       dict(skin='#fbdcc4',sh='#eeb898',line='#b97a62',hair='#f0c765',hi='#c8913a',brow='#a9762f',iris='#5b3622',lip='#d9596a',shirt='#e8798a')]
 def mhead(w):
     """a made-up person: chin at 0,0, looking a little to the left like the doctors' heads"""
     m=MODEL[w];q=lambda d,s=INK,k=3.4:P(d,s=s,w=k);f=lambda d,c,o=1:f'<path d="{d}" fill="{c}"'+(f' opacity="{o}"' if o!=1 else '')+'/>'
@@ -36,7 +36,7 @@ def mhead(w):
         eyes+=(f(f'M{x-r} {y+1.5}Q{x-1} {y-h-1.5} {x+r} {y}Q{x+1} {y+(8.5 if w else 6.5)} {x-r} {y+1.5}Z','#fff')+f'<ellipse cx="{x-.6}" cy="{y-(.6 if w else .2)}" rx="{4.3 if w else 3.8}" ry="{5 if w else 4.2}" fill="{m["iris"]}"/><circle cx="{x-.6}" cy="{y}" r="2.200" fill="#170d0b"/><circle cx="{x-2}" cy="{y-2}" r="1.500" fill="#fff"/>'
               +q(f'M{x-r-.5} {y+1.6}Q{x-1} {y-h-2} {x+r+.5} {y-.4}','#1d1210',2.3 if w else 2.2))
     if w: eyes+=q(f'M{L[0]-L[1]-.3} {y+.8}l-3 -2.200M{R[0]+R[1]+.3} {y-.6}l3.600 -2.600','#1d1210',2)
-    br=(f('M-23 -56.500C-18 -61 -11 -61.500 -6.500 -59L-7 -57.200C-12 -59.300 -18 -58.800 -23 -56.500Z',m['hair'])+f('M3 -59C9 -63 17 -62.500 22 -57.500C16 -60.300 9 -60.500 3.500 -57.200Z',m['hair'])) if w else (f('M-24 -53C-19 -59.500 -11 -59.500 -6 -56L-7 -52.500C-12 -55 -18 -55 -24 -53Z',m['hair'])+f('M2 -56C8 -61 17 -60.500 23 -54C16 -56.500 9 -56.500 3 -52.500Z',m['hair']))
+    br=(f('M-23 -56.500C-18 -61 -11 -61.500 -6.500 -59L-7 -57.200C-12 -59.300 -18 -58.800 -23 -56.500Z',m['brow'])+f('M3 -59C9 -63 17 -62.500 22 -57.500C16 -60.300 9 -60.500 3.500 -57.200Z',m['brow'])) if w else (f('M-24 -53C-19 -59.500 -11 -59.500 -6 -56L-7 -52.500C-12 -55 -18 -55 -24 -53Z',m['hair'])+f('M2 -56C8 -61 17 -60.500 23 -54C16 -56.500 9 -56.500 3 -52.500Z',m['hair']))
     nose=q('M-7 -31C-8.500 -28.500 -7 -26.500 -3 -27.500',m['line'],1.9) if w else q('M-5 -38C-6.500 -33 -9 -30 -8.500 -28C-7 -25.800 -3.500 -26 -1.500 -27.500',m['line'],2)
     mouth=(f('M-13 -18.500C-9 -20 -6 -20 -3 -19C1 -20.200 5 -20.400 10 -20C6 -9.500 -9 -8.500 -13 -18.500Z',m['lip'])+f('M-10.500 -17.700C-4 -16.700 2 -17 7.500 -18.600C4 -12.600 -7 -12 -10.500 -17.700Z','#fff')) if w else (f('M-12 -18C-6 -16.500 3 -16.700 9 -19.500C6 -10.500 -8 -9 -12 -18Z','#fff')+q('M-13 -18.500C-6 -16.700 3 -16.900 10.500 -20.500',m['line'],2.2)+q('M-9.500 -13C-6 -9.500 2 -10 5.500 -14.500',m['line'],2))
     ck=f'<ellipse cx="-19" cy="-28" rx="5.500" ry="3.500" fill="#ff7f7a" opacity="{.42 if w else .2}"/><ellipse cx="17" cy="-29" rx="6.500" ry="3.800" fill="#ff7f7a" opacity="{.42 if w else .2}"/>'
@@ -94,6 +94,7 @@ X['slouch']=SC['desk']   # the sitting-badly cartoon, with a model
 def build(k,w):
     b,c=X[k];b=one(b,0);h=cari.head(0,'smile','');assert h in b;m=MODEL[w]
     b=b.replace(h,mhead(w)).replace('V186L-37 200V223H37V200L39 186V','V180L-33 203V223H33V203L39 180V').replace('M-38 225L-41 328H-5L-1 270H1L5 328H41L38 225Z','M-34 225L-37 328H-6L-1 270H1L6 328H37L34 225Z').replace('M-38 221H38V230H-38Z','M-34 221H34V230H-34Z').replace('M-35 229.500H35','M-31 229.500H31').replace(SHIRT,m['shirt']).replace(BSK,m['skin']).replace(BSD,m['skin']).replace(cari.SHADE,'#0000001a').replace('#d6cad4','#ffffff66').replace('#cfc3cf','#ffffff88').replace('#b9a9b4','#ffffff')
+    if w: b=b.replace('#4a2e24',m['hair'])
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>{COM}{fix(c)}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{b}</svg>'
 if __name__=='__main__':
     o=sys.argv[1];os.makedirs(o,exist_ok=True)
