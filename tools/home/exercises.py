@@ -90,7 +90,7 @@ X['sitstand']=(zoom(1,262,190,seat+s[0]+arrow('M372 262V170','M354 188L372 170L3
 h0=dict(ft=(40,80),bt=(-40,80),x=-8,fh=(12,-14),bh=(8,-14),fe=1,be=1,l=-1.4);h1=dict(ft=(40,80),bt=(-40,80),x=9,y=1,r=-4,l=1.4,h=3,fh=(28,-10),bh=(24,-10),fe=1,be=1)
 s=scene(270,269,[('0%,16%,100%',h0),('42%,76%',h1)],5,skull('smile'))
 X['hip']=(zoom(1.04,276,190,FL+sh(272,356,170)+f'<path d="M424 222H640M440 222V352" fill="none" {O} style="stroke-width:10"/>'+s[0]+f'<g class="ar"><circle cx="290" cy="284" r="17" fill="#ff8a3c" opacity=".45"/><circle cx="290" cy="284" r="9" fill="#ffb35c"/></g>'+arrow('M322 262H372','M356 246L372 262L356 278')),s[1]+on(5,14,78))
-X['slouch']=SC['desk']   # the sitting-badly cartoon, with a model
+X['phone']=SC['phone'];X['slouch']=SC['desk']   # the sitting-badly cartoon, with a model
 def build(k,w):
     b,c=X[k];b=one(b,0);h=cari.head(0,'smile','');assert h in b;m=MODEL[w]
     b=b.replace(h,mhead(w)).replace('V186L-37 200V223H37V200L39 186V','V180L-33 203V223H33V203L39 180V').replace('M-38 225L-41 328H-5L-1 270H1L5 328H41L38 225Z','M-34 225L-37 328H-6L-1 270H1L6 328H37L34 225Z').replace('M-38 221H38V230H-38Z','M-34 221H34V230H-34Z').replace('M-35 229.500H35','M-31 229.500H31').replace(SHIRT,m['shirt']).replace(BSK,m['skin']).replace(BSD,m['skin']).replace(cari.SHADE,'#0000001a').replace('#d6cad4','#ffffff66').replace('#cfc3cf','#ffffff88').replace('#b9a9b4','#ffffff')
