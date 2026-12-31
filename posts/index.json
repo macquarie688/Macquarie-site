@@ -1,5 +1,21 @@
 [
  {
+  "slug": "pickleball-lower-back-load",
+  "date": "2026-12-31",
+  "cat": "p",
+  "pic": "j-facet",
+  "en": {
+   "title": "Pickleball and your lower back: which shot loads it most?",
+   "lead": "The smash looks like the hard one. Your lower back would pick a different shot, and one extra step makes it easier.",
+   "mins": 2
+  },
+  "zh": {
+   "title": "打匹克球，哪一球最伤腰？",
+   "lead": "扣杀看起来最费力，但您的下背可不这么想。多走一步，腰就轻松多了。",
+   "mins": 1
+  }
+ },
+ {
   "slug": "compressive-vs-shearing-force",
   "date": "2026-12-30",
   "cat": "p",
