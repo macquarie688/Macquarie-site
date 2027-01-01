@@ -1,5 +1,21 @@
 [
  {
+  "slug": "two-minute-hourly-desk-reset",
+  "date": "2027-01-01",
+  "cat": "l",
+  "pic": "j-hip",
+  "en": {
+   "title": "The two-minute desk reset: five moves to do every hour",
+   "lead": "No mat, no gym clothes, no funny looks from the next desk. Set an hourly reminder and give your neck and back two minutes.",
+   "mins": 2
+  },
+  "zh": {
+   "title": "办公室两分钟护脊操：每小时做这五个动作",
+   "lead": "不用瑜伽垫，不用换衣服，旁边的同事也不会多看您一眼。设个每小时的提醒，给颈椎和腰背两分钟。",
+   "mins": 2
+  }
+ },
+ {
   "slug": "pickleball-lower-back-load",
   "date": "2026-12-31",
   "cat": "p",
