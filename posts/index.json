@@ -1,5 +1,21 @@
 [
  {
+  "slug": "neck-pain-stretches-and-strengthening",
+  "date": "2027-01-02",
+  "cat": "l",
+  "pic": "j-neck",
+  "en": {
+   "title": "Neck pain exercises: three stretches and three strengtheners",
+   "lead": "Stretching feels good for an hour. Strengthening is what helps your neck cope with the rest of the day. Here are both, in about ten minutes.",
+   "mins": 2
+  },
+  "zh": {
+   "title": "颈部疼痛怎么练？三个拉伸，三个强化动作",
+   "lead": "拉伸能舒服一阵子，把肌肉练强，脖子才撑得住一整天。两样都给您，大约十分钟。",
+   "mins": 2
+  }
+ },
+ {
   "slug": "two-minute-hourly-desk-reset",
   "date": "2027-01-01",
   "cat": "l",
